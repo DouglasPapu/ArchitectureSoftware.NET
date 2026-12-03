@@ -1,0 +1,30 @@
+<Solution>
+  <Folder Name="/Application/">
+    <Project Path="Application/Pacagroup.Ecommerce.Application.DTO/Pacagroup.Ecommerce.Application.DTO.csproj" />
+    <Project Path="Application/Pacagroup.Ecommerce.Application.Interface/Pacagroup.Ecommerce.Application.Interface.csproj" />
+    <Project Path="Application/Pacagroup.Ecommerce.Application.Main/Pacagroup.Ecommerce.Application.Main.csproj" />
+    <Project Path="Application/Pacagroup.Ecommerce.Application.Validator/Pacagroup.Ecommerce.Application.Validator.csproj" />
+  </Folder>
+  <Folder Name="/Domain/">
+    <Project Path="Domain/Pacagroup.Ecommerce.Domain.Core/Pacagroup.Ecommerce.Domain.Core.csproj" />
+    <Project Path="Domain/Pacagroup.Ecommerce.Domain.Entity/Pacagroup.Ecommerce.Domain.Entity.csproj" />
+    <Project Path="Domain/Pacagroup.Ecommerce.Domain.Interface/Pacagroup.Ecommerce.Domain.Interface.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="Infrastructure/Pacagroup.Ecommerce.Infrastructure.Data/Pacagroup.Ecommerce.Infrastructure.Data.csproj" />
+    <Project Path="Infrastructure/Pacagroup.Ecommerce.Infrastructure.Interface/Pacagroup.Ecommerce.Infrastructure.Interface.csproj" />
+    <Project Path="Infrastructure/Pacagroup.Ecommerce.Infrastructure.Repository/Pacagroup.Ecommerce.Infrastructure.Repository.csproj" />
+  </Folder>
+  <Folder Name="/Service/">
+    <Project Path="Service/Pacagroup.Ecommerce.Service.WebApi/Pacagroup.Ecommerce.Service.WebApi.csproj" />
+  </Folder>
+  <Folder Name="/Test/">
+    <Project Path="Test/Pacagroup.Ecommerce.Test.IntegrationTest/Pacagroup.Ecommerce.Test.IntegrationTest.csproj" />
+  </Folder>
+  <Folder Name="/Transversal/">
+    <Project Path="Transversal/Pacagroup.Ecommerce.Transversal.Common/Pacagroup.Ecommerce.Transversal.Common.csproj" />
+    <Project Path="Transversal/Pacagroup.Ecommerce.Transversal.Logging/Pacagroup.Ecommerce.Transversal.Logging.csproj" />
+    <Project Path="Transversal/Pacagroup.Ecommerce.Transversal.Mapper/Pacagroup.Ecommerce.Transversal.Mapper.csproj" />
+  </Folder>
+  <Project Path="Pacagroup.Ecommerce.csproj" />
+</Solution>
