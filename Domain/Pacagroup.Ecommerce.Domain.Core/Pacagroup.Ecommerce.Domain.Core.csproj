@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Pacagroup.Ecommerce.Domain.Interface\Pacagroup.Ecommerce.Domain.Interface.csproj" />
+    <ProjectReference Include="..\..\Infrastructure\Pacagroup.Ecommerce.Infrastructure.Interface\Pacagroup.Ecommerce.Infrastructure.Interface.csproj" />
   </ItemGroup>
 
   <ItemGroup>
