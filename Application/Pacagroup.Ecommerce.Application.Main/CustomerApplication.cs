@@ -52,6 +52,11 @@ public class CustomerApplication : ICustomerApplication
                 response.IsSuccess = true;
                 response.Message = "Actualización Exitosa!!!";
             }
+            else
+            {
+                response.IsSuccess = true;
+                response.Message = $"Clientes { customersDto.CustomerId } no existe!!!";
+            }
         }
         catch (Exception e)
         {
@@ -92,6 +97,10 @@ public class CustomerApplication : ICustomerApplication
             {
                 response.IsSuccess = true;
                 response.Message = "Consulta Exitosa!!!";
+            }else
+            {
+                response.IsSuccess = true;
+                response.Message = $"Cliente { customerId } no existe!!!";
             }
         }
         catch (Exception e)

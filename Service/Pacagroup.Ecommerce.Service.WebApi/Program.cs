@@ -1,3 +1,12 @@
+using Pacagroup.Ecommerce.Domain.Core;
+using Pacagroup.Ecommerce.Infrastructure.Repository;
+using Pacagroup.Ecommerce.Application.Main;
+using Pacagroup.Ecommerce.Service.WebApi.Modules.Swagger;
+using Pacagroup.Ecommerce.Service.WebApi.Modules.Authentication;
+using Serilog;
+using Pacagroup.Ecommerce.Transversal.Logging;
+
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
@@ -6,18 +15,66 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
+var myPolicy = "policyApiEcommerce";
+
+builder.Services.AddCors(options => 
+            options.AddPolicy(
+                myPolicy, 
+                cors => 
+                cors.WithOrigins(builder.Configuration["Config:OriginCors"] ?? throw new InvalidOperationException("Origins Cors aren't configured"))
+                .AllowAnyHeader()
+                .AllowAnyMethod()
+));
+
+builder.Services.AddDomainServices();
+builder.Services.AddInfrastructureServices();
+builder.Services.AddApplicationServices();
+builder.Services.AddTransversalServices(builder.Configuration);
+builder.Host.UseSerilog(); //para  que reemplace el de por defecto
+
+builder.Services.AddAuth(builder.Configuration);
+builder.Services.AddSwagger();
+
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger(); //middleware: crea el documento json con las especificaciones del API
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/v1/swagger.json", "v1");
+        c.RoutePrefix = "swagger";
+        c.DisplayRequestDuration();
+        c.EnableDeepLinking();
+        c.ShowExtensions();
+    });
+    //app.MapOpenApi();
 }
 
+app.UseCors(myPolicy);
+
+app.UseSerilogRequestLogging();
 app.UseHttpsRedirection();
+
+//siempre va antes de authorization, porque primero se debe autenticar y luego autorizar.
+app.UseAuthentication(); //agrega el middleware de autenticación al pipeline de la aplicación. su función es procesar los token de las peticiones entrantes
 
 app.UseAuthorization();
 
 app.MapControllers();
 
-app.Run();
+try
+{
+    Log.Information("Starting Pacagroup.Ecommerce API");
+    app.Run();
+}
+catch (Exception ex)
+{
+    Log.Fatal(ex, "Application terminated unexpectedly");
+}
+finally
+{
+    Log.CloseAndFlush();
+}

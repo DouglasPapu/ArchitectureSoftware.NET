@@ -6,9 +6,12 @@ namespace Pacagroup.Ecommerce.Infrastructure.Repository
     {
         public ICustomerRepository Customers { get; }
 
-        public UnitOfWork(ICustomerRepository customers)
+        public IUserRepository Users { get; }
+
+        public UnitOfWork(ICustomerRepository customers, IUserRepository users)
         {
             this.Customers = customers;
+            this.Users = users;
         }
 
         public void Dispose()

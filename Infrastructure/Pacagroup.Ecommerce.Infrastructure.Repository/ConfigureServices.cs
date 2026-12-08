@@ -1,4 +1,6 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.DependencyInjection;
+using Pacagroup.Ecommerce.Domain.Entity;
 using Pacagroup.Ecommerce.Infrastructure.Data;
 using Pacagroup.Ecommerce.Infrastructure.Interface;
 
@@ -11,6 +13,8 @@ namespace Pacagroup.Ecommerce.Infrastructure.Repository
         {
             service.AddSingleton<DapperContext>();
             service.AddScoped<ICustomerRepository, CustomerRepository>();
+            service.AddScoped<IUserRepository, UsersRepository>();
+            service.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
             service.AddScoped<IUnitOfWork, UnitOfWork>();
 
             return service;

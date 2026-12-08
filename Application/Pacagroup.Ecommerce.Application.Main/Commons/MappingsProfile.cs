@@ -12,7 +12,14 @@ namespace Pacagroup.Ecommerce.Application.Main.Commons
         public MappingsProfile()
         {
             CreateMap<Customer, CustomerDTO>().ReverseMap();
-           
+            CreateMap<User, SignUpDTO>()
+            .ForMember(destination => destination.FirstName, source => source.MapFrom(src => src.firstName))
+            .ForMember(destination => destination.LastName, source => source.MapFrom(src => src.lastName))
+            .ForMember(destination => destination.Email, source => source.MapFrom(src => src.email))
+            .ForMember(destination => destination.Password, source => source.MapFrom(src => src.passwordHash))
+            .ReverseMap();
+
+            
             //CreateMap<Customer, CustomerDto>().ReverseMap()
             //.ForMember(destination => destination.CustomerId, source => source.MapFrom(src => src.CustomerId))
             //.ForMember(destination => destination.CompanyName, source => source.MapFrom(src => src.CompanyName))

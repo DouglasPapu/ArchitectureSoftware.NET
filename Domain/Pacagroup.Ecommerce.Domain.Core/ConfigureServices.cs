@@ -9,6 +9,7 @@ namespace Pacagroup.Ecommerce.Domain.Core
         public static IServiceCollection AddDomainServices(this IServiceCollection services)
         {
             services.AddScoped<ICustomerDomain, CustomerDomain>();
+            services.AddScoped<IUserDomain, UserDomain>();
 
             return services;
         }
