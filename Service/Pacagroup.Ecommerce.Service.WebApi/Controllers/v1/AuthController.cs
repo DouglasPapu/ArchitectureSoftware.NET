@@ -3,13 +3,15 @@ using Pacagroup.Ecommerce.Application.DTO;
 using Pacagroup.Ecommerce.Application.Interface;
 using Swashbuckle.AspNetCore.Annotations;
 using Microsoft.AspNetCore.Authorization;
+using Asp.Versioning;
 
-namespace Pacagroup.Ecommerce.Services.WebApi.Controllers
+namespace Pacagroup.Ecommerce.Services.WebApi.Controllers.v1
 {
     [Authorize] //a nivel de clase, todos los métodos necesitan un JWT válido.
-    [Route("api/[controller]")]
+    [Route("api/v{version:apiVersion}/[controller]")] //Decorador
     [ApiController]
     [SwaggerTag("Operaciones de Autenticación")]
+    [ApiVersion("1.0", Deprecated = true)]
     public class AuthController : ControllerBase
     {
         private readonly IAuthApplication _authApplication;

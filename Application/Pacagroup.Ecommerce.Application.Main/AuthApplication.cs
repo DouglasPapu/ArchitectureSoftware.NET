@@ -5,6 +5,8 @@ using Pacagroup.Ecommerce.Domain.Entity;
 using Pacagroup.Ecommerce.Domain.Interface;
 using Pacagroup.Ecommerce.Transversal.Common;
 using Pacagroup.Ecommerce.Transversal.Logging;
+using Pacagroup.Ecommerce.Application.Validator;
+
 using Serilog;
 
 namespace Pacagroup.Ecommerce.Application.Main
@@ -17,17 +19,28 @@ namespace Pacagroup.Ecommerce.Application.Main
 
         private readonly IAppLogger<AuthApplication> _logger;
 
-        public AuthApplication(IUserDomain usersDomain, IJwtService jwtService, IMapper mapper, IAppLogger<AuthApplication> logger)
+        private readonly UserDTOValidator _userDTOValidator;
+
+        public AuthApplication(IUserDomain usersDomain, IJwtService jwtService, IMapper mapper, IAppLogger<AuthApplication> logger, UserDTOValidator userDTOValidator)
         {
             _usersDomain = usersDomain;
             _jwtService = jwtService;
             _mapper = mapper;
             _logger = logger;
+            _userDTOValidator = userDTOValidator;
         }
 
         public async Task<Response<TokenDTO>> SignInAsync(SignInDTO SignInDTO)
         {
             var response = new Response<TokenDTO>();
+            var validation = _userDTOValidator.Validate(new UserDTO() { UserName = SignInDTO.Email,  Password = SignInDTO.Password } );
+
+            if (!validation.IsValid)
+            {
+                response.Message = "Errores de Validación";
+                response.Errors = validation.Errors;
+                return response;
+            }
 
             try
             {

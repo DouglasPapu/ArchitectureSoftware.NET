@@ -4,14 +4,16 @@ using Pacagroup.Ecommerce.Application.DTO;
 using Swashbuckle.AspNetCore.Annotations;
 using Pacagroup.Ecommerce.Transversal.Common;
 using Microsoft.AspNetCore.Authorization;
+using Asp.Versioning;
 
-namespace Pacagroup.Ecommerce.Service.WebApi.Controllers
+namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v1
 {
 
     [Authorize]      
     [ApiController]
-    [Route("api/[controller]")] //Decorador
+    [Route("api/v{version:apiVersion}/[controller]")] //Decorador
     [SwaggerTag("Operaciones relacionadas con clientes")]
+    [ApiVersion("1.0", Deprecated = true)]
     public class CustomerController : ControllerBase
     {
         

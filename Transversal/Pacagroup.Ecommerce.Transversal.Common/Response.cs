@@ -1,4 +1,6 @@
-﻿namespace Pacagroup.Ecommerce.Transversal.Common;
+﻿using FluentValidation.Results;
+
+namespace Pacagroup.Ecommerce.Transversal.Common;
 
 public class Response<T>
 {
@@ -7,5 +9,7 @@ public class Response<T>
     public bool IsSuccess { get; set; }
 
     public string? Message { get; set; }
+
+    public IEnumerable<ValidationFailure> Errors { get; set; }
 
 }

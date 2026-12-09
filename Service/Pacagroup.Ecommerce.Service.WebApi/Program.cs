@@ -5,6 +5,9 @@ using Pacagroup.Ecommerce.Service.WebApi.Modules.Swagger;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Authentication;
 using Serilog;
 using Pacagroup.Ecommerce.Transversal.Logging;
+using Pacagroup.Ecommerce.Service.WebApi.Modules.Validator;
+using Pacagroup.Ecommerce.Service.WebApi.Modules.Versioning;
+using Asp.Versioning.ApiExplorer;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -33,7 +36,30 @@ builder.Services.AddTransversalServices(builder.Configuration);
 builder.Host.UseSerilog(); //para  que reemplace el de por defecto
 
 builder.Services.AddAuth(builder.Configuration);
+builder.Services.AddVersioning();
 builder.Services.AddSwagger();
+builder.Services.AddValidator();
+
+
+// sirve para buscar que tipo de DI está configurado en una interface
+
+// var descriptor = builder.Services
+//     .FirstOrDefault(x =>
+//         x.ServiceType == typeof(IApiVersionDescriptionProvider));
+
+// Console.WriteLine(descriptor?.Lifetime);
+// Console.WriteLine(descriptor?.ImplementationType);
+
+
+// var registrations = builder.Services
+//     .Where(x =>
+//         x.ServiceType == typeof(IApiVersionDescriptionProvider));
+
+// foreach (var registration in registrations)
+// {
+//     Console.WriteLine(registration.Lifetime);
+//     Console.WriteLine(registration.ImplementationType);
+// }
 
 
 var app = builder.Build();
@@ -44,7 +70,19 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger(); //middleware: crea el documento json con las especificaciones del API
     app.UseSwaggerUI(c =>
     {
-        c.SwaggerEndpoint("/swagger/v1/swagger.json", "v1");
+      //  c.SwaggerEndpoint("/swagger/v1/swagger.json", "v1");
+
+        var provider = app.Services
+        .GetRequiredService<IApiVersionDescriptionProvider>();
+
+        foreach (var description in provider.ApiVersionDescriptions)
+        {
+            c.SwaggerEndpoint(
+                $"/swagger/{description.GroupName}/swagger.json",
+                description.GroupName.ToUpperInvariant()
+            );
+        }
+
         c.RoutePrefix = "swagger";
         c.DisplayRequestDuration();
         c.EnableDeepLinking();

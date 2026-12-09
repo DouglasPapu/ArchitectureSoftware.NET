@@ -1,5 +1,6 @@
-using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.Extensions.Options;
 using Microsoft.OpenApi;
+using Swashbuckle.AspNetCore.SwaggerGen;
 using System.Reflection;
 
 namespace Pacagroup.Ecommerce.Service.WebApi.Modules.Swagger
@@ -8,27 +9,11 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Modules.Swagger
     {
         public static IServiceCollection AddSwagger(this IServiceCollection services)
         {
+            
+            services.AddTransient<IConfigureOptions<SwaggerGenOptions>, ConfigureSwaggerOptions>();
+
             services.AddSwaggerGen(c =>
             {
-                c.SwaggerDoc("v1", new OpenApiInfo
-                {
-                    Version = "v1",
-                    Title = "Pacagroup Technology Services API Market",
-                    Description = "A simple example ASP.NET Core Web API",
-                    TermsOfService = new Uri("https://pacagroup.com/terms"),
-                    Contact = new OpenApiContact
-                    {
-                        Name = "Douglas Lopez",
-                        Email = "douglas@google.com",
-                        Url = new Uri("https://pacagroup.com/contact")
-                    },
-                    License = new OpenApiLicense
-                    {
-                        Name = "Use under LICX",
-                        Url = new Uri("https://pacagroup.com/licence")
-                    }
-                });
-
                 var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
                 var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
 
