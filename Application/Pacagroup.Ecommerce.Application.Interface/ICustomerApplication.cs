@@ -11,8 +11,8 @@ namespace Pacagroup.Ecommerce.Application.Interface
         Task<Response<bool>> DeleteAsync(string customerId);
         Task<Response<CustomerDTO>> GetAsync(string customerId);
         Task<Response<IEnumerable<CustomerDTO>>> GetAllAsync();
-
-
+        
+        Task<ResponsePagination<IEnumerable<CustomerDTO>>> GetAllWithPaginationAsync(int pageNumber, int pageSize);
 
     }
 }

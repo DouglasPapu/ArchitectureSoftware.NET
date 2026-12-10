@@ -132,4 +132,31 @@ public class CustomerApplication : ICustomerApplication
         return response;
     }
 
+    public async Task<ResponsePagination<IEnumerable<CustomerDTO>>> GetAllWithPaginationAsync(int pageNumber, int pageSize)
+    {
+        var response = new ResponsePagination<IEnumerable<CustomerDTO>>();
+
+        try
+        {
+
+            var count = await _customersDomain.CountAsync();
+            var customers = await _customersDomain.GetAllWithPaginationAsync(pageNumber, pageSize);
+            response.Data = _mapper.Map<IEnumerable<CustomerDTO>>(customers);
+            
+            if(response.Data != null)
+            {
+                response.PageNumber = pageNumber;
+                response.TotalPages = (int)Math.Ceiling(count / (double)pageSize);
+                response.TotalCount = count;
+                response.IsSuccess = true;
+                response.Message = "Consulta exitosa";
+            }
+        }
+        catch (Exception ex)
+        {
+            response.Message = ex.Message;
+        }
+
+        return response;
+    }
 }

@@ -4,6 +4,9 @@ namespace Pacagroup.Ecommerce.Infrastructure.Interface
     {
         Task<IEnumerable<T>> GetAllAsync();
 
+        Task<IEnumerable<T>> GetAllWithPaginationAsync(int pageNumber, int pageSize);
+        Task<int> CountAsync();
+
         Task<T?> GetAsync(string customerId);
 
         Task<bool> InsertAsync(T entity);

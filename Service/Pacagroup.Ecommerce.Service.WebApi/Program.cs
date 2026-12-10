@@ -8,6 +8,8 @@ using Pacagroup.Ecommerce.Transversal.Logging;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Validator;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Versioning;
 using Asp.Versioning.ApiExplorer;
+using HealthChecks.UI.Client;
+using Pacagroup.Ecommerce.Service.WebApi.Modules.HealthCheck;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -39,6 +41,7 @@ builder.Services.AddAuth(builder.Configuration);
 builder.Services.AddVersioning();
 builder.Services.AddSwagger();
 builder.Services.AddValidator();
+builder.Services.AddHealthCheck(builder.Configuration);
 
 
 // sirve para buscar que tipo de DI está configurado en una interface
@@ -102,6 +105,12 @@ app.UseAuthentication(); //agrega el middleware de autenticación al pipeline de
 app.UseAuthorization();
 
 app.MapControllers();
+app.MapHealthChecksUI();
+app.MapHealthChecks("/health", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
+{
+    Predicate = _ => true,
+    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+});
 
 try
 {

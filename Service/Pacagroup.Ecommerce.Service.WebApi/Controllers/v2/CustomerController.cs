@@ -123,5 +123,23 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
                 return BadRequest(response.Message);
         }
 
+
+        [HttpGet("GetAllWithPaginationAsync")]
+        [SwaggerOperation(
+            Summary = "Obtiene todos los clientes de forma paginada",
+            Description = "Retorna un objeto generico con el resultado de la operación"
+        )]
+        [SwaggerResponse(200, "Clientes encontrados", typeof(ResponsePagination<IEnumerable<CustomerDTO>>))]
+        public async Task<IActionResult> GetAllWithPaginationAsync([FromQuery] int pageNumber, int pageSize)
+        {
+            var response = await _customerApplication.GetAllWithPaginationAsync(pageNumber, pageSize);
+
+            if(response.IsSuccess)
+                return Ok(response);
+            else 
+                return BadRequest(response.Message);
+        }
+
+
     }
 }

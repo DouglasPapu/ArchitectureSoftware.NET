@@ -1,7 +1,3 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Pacagroup.Ecommerce.Domain.Entity;
 
 namespace Pacagroup.Ecommerce.Domain.Interface
@@ -14,5 +10,8 @@ namespace Pacagroup.Ecommerce.Domain.Interface
         Task<Customer> GetAsync(string customerId);
 
         Task<IEnumerable<Customer>> GetAllAsync();
+
+        Task<IEnumerable<Customer>> GetAllWithPaginationAsync(int pageNumber, int pageSize);
+        Task<int> CountAsync();
     }
 }
