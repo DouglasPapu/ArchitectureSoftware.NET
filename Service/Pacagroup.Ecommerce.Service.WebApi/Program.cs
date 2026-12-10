@@ -10,6 +10,8 @@ using Pacagroup.Ecommerce.Service.WebApi.Modules.Versioning;
 using Asp.Versioning.ApiExplorer;
 using HealthChecks.UI.Client;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.HealthCheck;
+using Pacagroup.Ecommerce.Service.WebApi.Modules.Watch;
+using WatchDog;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -42,6 +44,7 @@ builder.Services.AddVersioning();
 builder.Services.AddSwagger();
 builder.Services.AddValidator();
 builder.Services.AddHealthCheck(builder.Configuration);
+builder.Services.AddWatchDog(builder.Configuration);
 
 
 // sirve para buscar que tipo de DI está configurado en una interface
@@ -94,6 +97,8 @@ if (app.Environment.IsDevelopment())
     //app.MapOpenApi();
 }
 
+
+app.UseWatchDogExceptionLogger();
 app.UseCors(myPolicy);
 
 app.UseSerilogRequestLogging();
@@ -114,6 +119,12 @@ app.MapHealthChecks("/health", new Microsoft.AspNetCore.Diagnostics.HealthChecks
 
 try
 {
+    app.UseWatchDog(conf =>
+    {
+        conf.WatchPageUsername = builder.Configuration["WatchDog:WatchPageUsername"];
+        conf.WatchPagePassword = builder.Configuration["WatchDog:WatchPagePassword"];
+        
+    });
     Log.Information("Starting Pacagroup.Ecommerce API");
     app.Run();
 }
