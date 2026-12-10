@@ -8,10 +8,13 @@ namespace Pacagroup.Ecommerce.Infrastructure.Repository
 
         public IUserRepository Users { get; }
 
-        public UnitOfWork(ICustomerRepository customers, IUserRepository users)
+        public ICategoryRepository Categories { get; }
+
+        public UnitOfWork(ICustomerRepository customers, IUserRepository users, ICategoryRepository categories)
         {
             this.Customers = customers;
             this.Users = users;
+            this.Categories = categories;
         }
 
         public void Dispose()

@@ -12,6 +12,9 @@ namespace Pacagroup.Ecommerce.Application.Main
         {
             services.AddScoped<ICustomerApplication, CustomerApplication>();
             services.AddScoped<IAuthApplication, AuthApplication>();
+            services.AddScoped<ICategoryApplication, CategoryApplication>();
+
+
             services.AddScoped<IJwtService, JwtService>();
             
             services.AddAutoMapper(cfg => {}, Assembly.GetExecutingAssembly());

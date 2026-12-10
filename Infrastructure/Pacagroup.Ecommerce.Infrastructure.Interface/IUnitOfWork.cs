@@ -4,6 +4,7 @@ namespace Pacagroup.Ecommerce.Infrastructure.Interface
     {      
         ICustomerRepository Customers { get; }
         IUserRepository Users { get; }
+        ICategoryRepository Categories { get; }
 
     }
 }

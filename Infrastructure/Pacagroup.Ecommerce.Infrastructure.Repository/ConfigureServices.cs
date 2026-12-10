@@ -12,8 +12,11 @@ namespace Pacagroup.Ecommerce.Infrastructure.Repository
         public static IServiceCollection AddInfrastructureServices(this IServiceCollection service)
         {
             service.AddSingleton<DapperContext>();
+
             service.AddScoped<ICustomerRepository, CustomerRepository>();
             service.AddScoped<IUserRepository, UsersRepository>();
+            service.AddScoped<ICategoryRepository, CategoryRepository>();
+
             service.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
             service.AddScoped<IUnitOfWork, UnitOfWork>();
 

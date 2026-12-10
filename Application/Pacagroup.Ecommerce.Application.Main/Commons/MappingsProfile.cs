@@ -18,6 +18,7 @@ namespace Pacagroup.Ecommerce.Application.Main.Commons
             .ForMember(destination => destination.Email, source => source.MapFrom(src => src.email))
             .ForMember(destination => destination.Password, source => source.MapFrom(src => src.passwordHash))
             .ReverseMap();
+            CreateMap<Category, CategoryDTO>().ReverseMap();
 
             
             //CreateMap<Customer, CustomerDto>().ReverseMap()

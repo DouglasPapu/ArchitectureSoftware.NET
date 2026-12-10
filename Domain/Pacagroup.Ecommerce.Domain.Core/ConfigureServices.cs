@@ -10,6 +10,7 @@ namespace Pacagroup.Ecommerce.Domain.Core
         {
             services.AddScoped<ICustomerDomain, CustomerDomain>();
             services.AddScoped<IUserDomain, UserDomain>();
+            services.AddScoped<ICategoryDomain, CategoryDomain>();
 
             return services;
         }
