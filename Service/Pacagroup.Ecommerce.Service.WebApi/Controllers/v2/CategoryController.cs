@@ -1,11 +1,19 @@
 using Asp.Versioning;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Pacagroup.Ecommerce.Application.DTO;
 using Pacagroup.Ecommerce.Application.Interface;
+using Pacagroup.Ecommerce.Transversal.Common;
+using Swashbuckle.AspNetCore.Annotations;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
 {
+    [Authorize] 
+    [EnableRateLimiting("fixedWindow")]   
     [ApiController]
     [Route("api/v{version:apiVersion}/[controller]")]
+    [SwaggerTag("Operaciones relacionadas con categorias")]
     [ApiVersion("2.0")]
     public class CategoryController : ControllerBase
     {
@@ -17,6 +25,12 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
             _categoryApplication = categoryApplication;
         }
 
+        [HttpGet("GetAll")]
+        [SwaggerOperation(
+            Summary = "Obtiene todas las categorias",
+            Description = "Retorna un objeto generico con el resultado de la operación"
+        )]
+        [SwaggerResponse(200, "Categorias encontradas", typeof(Response<IEnumerable<CategoryDTO>>))]
         public async Task<IActionResult> GetAllAsync()
         {
             var response = await _categoryApplication.GetAll();

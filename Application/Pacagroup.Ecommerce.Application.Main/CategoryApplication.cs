@@ -1,4 +1,7 @@
+using System.Text;
+using System.Text.Json;
 using AutoMapper;
+using Microsoft.Extensions.Caching.Distributed;
 using Pacagroup.Ecommerce.Application.DTO;
 using Pacagroup.Ecommerce.Application.Interface;
 using Pacagroup.Ecommerce.Domain.Interface;
@@ -12,10 +15,13 @@ namespace Pacagroup.Ecommerce.Application.Main
         private readonly ICategoryDomain _categoryDomain;
         private readonly IMapper _mapper;
 
-        public CategoryApplication(ICategoryDomain categoryDomain, IMapper mapper)
+        private readonly IDistributedCache _distributedCache;
+
+        public CategoryApplication(ICategoryDomain categoryDomain, IMapper mapper, IDistributedCache distributedCache)
         {
             _categoryDomain = categoryDomain;
             _mapper = mapper;
+            _distributedCache = distributedCache;
         }
 
 
@@ -23,12 +29,31 @@ namespace Pacagroup.Ecommerce.Application.Main
         {
             
             var response = new Response<IEnumerable<CategoryDTO>>();
+            var cacheKey = "categoriesList";
 
             try
             {
+                var redisCategories = await _distributedCache.GetAsync(cacheKey);
 
-                var categories = await _categoryDomain.GetAll();
-                response.Data = _mapper.Map<IEnumerable<CategoryDTO>>(categories);
+                if (redisCategories is not null)
+                {
+                    response.Data = JsonSerializer.Deserialize<IEnumerable<CategoryDTO>>(redisCategories);
+                }
+                else
+                {
+                    var categories = await _categoryDomain.GetAll();
+                    response.Data = _mapper.Map<IEnumerable<CategoryDTO>>(categories);
+
+                    if (response.Data is not null)
+                    {
+                        var serializedCategories = Encoding.UTF8.GetBytes(JsonSerializer.Serialize(response.Data));
+                        var options = new DistributedCacheEntryOptions()
+                                        .SetAbsoluteExpiration(DateTime.Now.AddHours(8))
+                                        .SetSlidingExpiration(TimeSpan.FromMinutes(60));
+
+                        await _distributedCache.SetAsync(cacheKey, serializedCategories, options);
+                    }
+                }
 
                 if (response.Data != null)
                 {

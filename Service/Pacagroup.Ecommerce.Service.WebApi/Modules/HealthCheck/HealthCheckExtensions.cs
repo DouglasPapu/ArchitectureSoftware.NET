@@ -7,6 +7,7 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Modules.HealthCheck
         {
             services.AddHealthChecks()
             .AddSqlServer(configuration.GetConnectionString("NorthwindConnection")!, tags: new []{ "database"} )
+            .AddRedis(configuration.GetConnectionString("RedisConnection")!, tags: new[] { "cache" } )
             .AddCheck<HealthCheckCustom>("HealthCheckCustom", tags: new[] {"custom"});
 
             services.AddHealthChecksUI().AddInMemoryStorage();

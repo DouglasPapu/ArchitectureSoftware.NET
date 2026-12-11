@@ -20,7 +20,7 @@ namespace Pacagroup.Ecommerce.Infrastructure.Repository
         {
             using var connection = _context.CreateConnection();
 
-            var query = "SELECT * FROM Category";
+            var query = "SELECT * FROM Categories";
 
             var categories = await connection.QueryAsync<Category>(query, commandType: CommandType.Text);
             return categories;

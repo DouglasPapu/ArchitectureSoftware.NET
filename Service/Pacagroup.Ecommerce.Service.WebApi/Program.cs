@@ -12,6 +12,8 @@ using HealthChecks.UI.Client;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.HealthCheck;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Watch;
 using WatchDog;
+using Pacagroup.Ecommerce.Service.WebApi.Modules.Redis;
+using Pacagroup.Ecommerce.Service.WebApi.Modules.RateLimiter;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -45,7 +47,8 @@ builder.Services.AddSwagger();
 builder.Services.AddValidator();
 builder.Services.AddHealthCheck(builder.Configuration);
 builder.Services.AddWatchDog(builder.Configuration);
-
+builder.Services.AddRedisCache(builder.Configuration);
+builder.Services.AddRateLimiting(builder.Configuration);
 
 // sirve para buscar que tipo de DI está configurado en una interface
 
@@ -108,6 +111,8 @@ app.UseHttpsRedirection();
 app.UseAuthentication(); //agrega el middleware de autenticación al pipeline de la aplicación. su función es procesar los token de las peticiones entrantes
 
 app.UseAuthorization();
+
+app.UseRateLimiter();
 
 app.MapControllers();
 app.MapHealthChecksUI();
