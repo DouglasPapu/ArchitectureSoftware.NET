@@ -1,6 +1,5 @@
-using Pacagroup.Ecommerce.Domain.Core;
 using Pacagroup.Ecommerce.Infrastructure.Repository;
-using Pacagroup.Ecommerce.Application.Main;
+using Pacagroup.Ecommerce.Application.UseCases;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Swagger;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Authentication;
 using Serilog;
@@ -35,8 +34,8 @@ builder.Services.AddCors(options =>
                 .AllowAnyMethod()
 ));
 
-builder.Services.AddDomainServices();
-builder.Services.AddInfrastructureServices();
+//builder.Services.AddDomainServices();
+builder.Services.AddPersistenceServices();
 builder.Services.AddApplicationServices();
 builder.Services.AddTransversalServices(builder.Configuration);
 builder.Host.UseSerilog(); //para  que reemplace el de por defecto
