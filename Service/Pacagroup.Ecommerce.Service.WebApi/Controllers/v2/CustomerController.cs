@@ -1,15 +1,17 @@
 using Microsoft.AspNetCore.Mvc;
-using Pacagroup.Ecommerce.Application.Interface;
+using Pacagroup.Ecommerce.Application.Interface.UsesCases;
 using Pacagroup.Ecommerce.Application.DTO;
 using Swashbuckle.AspNetCore.Annotations;
 using Pacagroup.Ecommerce.Transversal.Common;
 using Microsoft.AspNetCore.Authorization;
 using Asp.Versioning;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
 {
 
-    [Authorize]      
+    [Authorize]
+    [EnableRateLimiting("fixedWindow")]      
     [ApiController]
     [Route("api/v{version:apiVersion}/[controller]")] //Decorador
     [SwaggerTag("Operaciones relacionadas con clientes")]

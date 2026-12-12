@@ -1,26 +1,27 @@
-using Pacagroup.Ecommerce.Domain.Core;
 using Pacagroup.Ecommerce.Infrastructure.Repository;
-using Pacagroup.Ecommerce.Application.Main;
+using Pacagroup.Ecommerce.Application.UseCases;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Swagger;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Authentication;
 using Serilog;
 using Pacagroup.Ecommerce.Transversal.Logging;
-using Pacagroup.Ecommerce.Service.WebApi.Modules.Validator;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Versioning;
 using Asp.Versioning.ApiExplorer;
-using HealthChecks.UI.Client;
-using Pacagroup.Ecommerce.Service.WebApi.Modules.HealthCheck;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Watch;
 using WatchDog;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Redis;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.RateLimiter;
+using System.Text.Json.Serialization;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddJsonOptions(opts =>
+{
+    var enumConverter = new JsonStringEnumConverter();
+    opts.JsonSerializerOptions.Converters.Add(enumConverter);
+});
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -35,8 +36,8 @@ builder.Services.AddCors(options =>
                 .AllowAnyMethod()
 ));
 
-builder.Services.AddDomainServices();
-builder.Services.AddInfrastructureServices();
+//builder.Services.AddDomainServices();
+builder.Services.AddPersistenceServices(builder.Configuration);
 builder.Services.AddApplicationServices();
 builder.Services.AddTransversalServices(builder.Configuration);
 builder.Host.UseSerilog(); //para  que reemplace el de por defecto
@@ -44,8 +45,8 @@ builder.Host.UseSerilog(); //para  que reemplace el de por defecto
 builder.Services.AddAuth(builder.Configuration);
 builder.Services.AddVersioning();
 builder.Services.AddSwagger();
-builder.Services.AddValidator();
-builder.Services.AddHealthCheck(builder.Configuration);
+
+//builder.Services.AddHealthCheck(builder.Configuration);
 builder.Services.AddWatchDog(builder.Configuration);
 builder.Services.AddRedisCache(builder.Configuration);
 builder.Services.AddRateLimiting(builder.Configuration);
@@ -116,11 +117,11 @@ app.UseRateLimiter();
 
 app.MapControllers();
 app.MapHealthChecksUI();
-app.MapHealthChecks("/health", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
-{
-    Predicate = _ => true,
-    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
-});
+// app.MapHealthChecks("/health", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
+// {
+//     Predicate = _ => true,
+//     ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+// });
 
 try
 {

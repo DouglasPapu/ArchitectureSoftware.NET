@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\Domain\Pacagroup.Ecommerce.Domain.Entity\Pacagroup.Ecommerce.Domain.Entity.csproj" />
+    <ProjectReference Include="..\..\Domain\Pacagroup.Ecommerce.Domain\Pacagroup.Ecommerce.Domain.csproj" />
   </ItemGroup>
 
   <ItemGroup>
