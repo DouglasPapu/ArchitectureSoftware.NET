@@ -4,22 +4,24 @@ using Pacagroup.Ecommerce.Service.WebApi.Modules.Swagger;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Authentication;
 using Serilog;
 using Pacagroup.Ecommerce.Transversal.Logging;
-using Pacagroup.Ecommerce.Service.WebApi.Modules.Validator;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Versioning;
 using Asp.Versioning.ApiExplorer;
-using HealthChecks.UI.Client;
-using Pacagroup.Ecommerce.Service.WebApi.Modules.HealthCheck;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Watch;
 using WatchDog;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Redis;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.RateLimiter;
+using System.Text.Json.Serialization;
 
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
-builder.Services.AddControllers();
+builder.Services.AddControllers().AddJsonOptions(opts =>
+{
+    var enumConverter = new JsonStringEnumConverter();
+    opts.JsonSerializerOptions.Converters.Add(enumConverter);
+});
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
@@ -43,7 +45,7 @@ builder.Host.UseSerilog(); //para  que reemplace el de por defecto
 builder.Services.AddAuth(builder.Configuration);
 builder.Services.AddVersioning();
 builder.Services.AddSwagger();
-builder.Services.AddValidator();
+
 //builder.Services.AddHealthCheck(builder.Configuration);
 builder.Services.AddWatchDog(builder.Configuration);
 builder.Services.AddRedisCache(builder.Configuration);

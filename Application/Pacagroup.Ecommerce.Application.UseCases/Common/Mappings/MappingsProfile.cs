@@ -4,7 +4,7 @@ using Pacagroup.Ecommerce.Domain.Entities;
 using Pacagroup.Ecommerce.Application.DTO;
 
 
-namespace Pacagroup.Ecommerce.Application.Main.Commons
+namespace Pacagroup.Ecommerce.Application.UseCases.Common.Mappings
 {
     public class MappingsProfile : Profile
     {
@@ -19,6 +19,7 @@ namespace Pacagroup.Ecommerce.Application.Main.Commons
             .ForMember(destination => destination.Password, source => source.MapFrom(src => src.passwordHash))
             .ReverseMap();
             CreateMap<Category, CategoryDTO>().ReverseMap();
+            CreateMap<Discount, DiscountDTO>().ReverseMap();
 
             
             //CreateMap<Customer, CustomerDto>().ReverseMap()

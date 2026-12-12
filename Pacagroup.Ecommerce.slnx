@@ -20,6 +20,5 @@
   <Folder Name="/Transversal/">
     <Project Path="Transversal/Pacagroup.Ecommerce.Transversal.Common/Pacagroup.Ecommerce.Transversal.Common.csproj" />
     <Project Path="Transversal/Pacagroup.Ecommerce.Transversal.Logging/Pacagroup.Ecommerce.Transversal.Logging.csproj" />
-    <Project Path="Transversal/Pacagroup.Ecommerce.Transversal.Mapper/Pacagroup.Ecommerce.Transversal.Mapper.csproj" />
   </Folder>
 </Solution>
