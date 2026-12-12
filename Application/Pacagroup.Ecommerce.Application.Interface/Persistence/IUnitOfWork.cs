@@ -6,5 +6,9 @@ namespace Pacagroup.Ecommerce.Application.Interface.Persistence
         IUserRepository Users { get; }
         ICategoryRepository Categories { get; }
 
+        IDiscountRepository Discounts { get; }
+
+        Task<int> Save(CancellationToken cancellationToken);
+
     }
 }

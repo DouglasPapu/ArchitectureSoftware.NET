@@ -25,6 +25,7 @@ namespace Pacagroup.Ecommerce.Infrastructure.Repository
             service.AddScoped<ICustomerRepository, CustomerRepository>();
             service.AddScoped<IUserRepository, UsersRepository>();
             service.AddScoped<ICategoryRepository, CategoryRepository>();
+            service.AddScoped<IDiscountRepository, DiscountRepository>();
 
             service.AddScoped<IPasswordHasher<User>, PasswordHasher<User>>();
             service.AddScoped<IUnitOfWork, UnitOfWork>();

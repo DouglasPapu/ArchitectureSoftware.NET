@@ -7,12 +7,12 @@ namespace Pacagroup.Ecommerce.Application.Interface.Persistence
         Task<IEnumerable<T>> GetAllWithPaginationAsync(int pageNumber, int pageSize);
         Task<int> CountAsync();
 
-        Task<T?> GetAsync(string customerId);
+        Task<T?> GetAsync(string id);
 
         Task<bool> InsertAsync(T entity);
 
         Task<bool> UpdateAsync(T entity);
 
-        Task<bool> DeleteAsync(string customerId);
+        Task<bool> DeleteAsync(string id);
     }
 }
