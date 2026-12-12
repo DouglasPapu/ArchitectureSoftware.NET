@@ -1,6 +1,6 @@
 using Dapper;
 using Microsoft.AspNetCore.Identity;
-using Pacagroup.Ecommerce.Domain.Entity;
+using Pacagroup.Ecommerce.Domain.Entities;
 using Pacagroup.Ecommerce.Persistence.Contexts;
 using Pacagroup.Ecommerce.Application.Interface.Persistence;
 using System.Data;

@@ -6,7 +6,7 @@
     <Project Path="Application/Pacagroup.Ecommerce.Application.Validator/Pacagroup.Ecommerce.Application.Validator.csproj" />
   </Folder>
   <Folder Name="/Domain/">
-    <Project Path="Domain/Pacagroup.Ecommerce.Domain.Entity/Pacagroup.Ecommerce.Domain.csproj" />
+    <Project Path="Domain/Pacagroup.Ecommerce.Domain/Pacagroup.Ecommerce.Domain.csproj" />
   </Folder>
   <Folder Name="/Infrastructure/">
     <Project Path="Infrastructure/Pacagroup.Ecommerce.Persistence/Pacagroup.Ecommerce.Persistence.csproj" />

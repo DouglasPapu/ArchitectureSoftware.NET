@@ -35,7 +35,7 @@ builder.Services.AddCors(options =>
 ));
 
 //builder.Services.AddDomainServices();
-builder.Services.AddPersistenceServices();
+builder.Services.AddPersistenceServices(builder.Configuration);
 builder.Services.AddApplicationServices();
 builder.Services.AddTransversalServices(builder.Configuration);
 builder.Host.UseSerilog(); //para  que reemplace el de por defecto
@@ -44,7 +44,7 @@ builder.Services.AddAuth(builder.Configuration);
 builder.Services.AddVersioning();
 builder.Services.AddSwagger();
 builder.Services.AddValidator();
-builder.Services.AddHealthCheck(builder.Configuration);
+//builder.Services.AddHealthCheck(builder.Configuration);
 builder.Services.AddWatchDog(builder.Configuration);
 builder.Services.AddRedisCache(builder.Configuration);
 builder.Services.AddRateLimiting(builder.Configuration);
@@ -115,11 +115,11 @@ app.UseRateLimiter();
 
 app.MapControllers();
 app.MapHealthChecksUI();
-app.MapHealthChecks("/health", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
-{
-    Predicate = _ => true,
-    ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
-});
+// app.MapHealthChecks("/health", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
+// {
+//     Predicate = _ => true,
+//     ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
+// });
 
 try
 {

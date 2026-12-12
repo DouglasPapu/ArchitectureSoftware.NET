@@ -1,6 +1,6 @@
 ﻿using Pacagroup.Ecommerce.Persistence.Contexts;
 using Pacagroup.Ecommerce.Application.Interface.Persistence;
-using Pacagroup.Ecommerce.Domain.Entity;
+using Pacagroup.Ecommerce.Domain.Entities;
 using Dapper;
 using System.Data;
 
