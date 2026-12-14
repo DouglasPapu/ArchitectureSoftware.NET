@@ -2,6 +2,7 @@
 using AutoMapper;
 using Pacagroup.Ecommerce.Domain.Entities;
 using Pacagroup.Ecommerce.Application.DTO;
+using Pacagroup.Ecommerce.Domain.Events;
 
 
 namespace Pacagroup.Ecommerce.Application.UseCases.Common.Mappings
@@ -20,6 +21,7 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Common.Mappings
             .ReverseMap();
             CreateMap<Category, CategoryDTO>().ReverseMap();
             CreateMap<Discount, DiscountDTO>().ReverseMap();
+            CreateMap<Discount, DiscountCreatedEvent>().ReverseMap();
 
             
             //CreateMap<Customer, CustomerDto>().ReverseMap()
