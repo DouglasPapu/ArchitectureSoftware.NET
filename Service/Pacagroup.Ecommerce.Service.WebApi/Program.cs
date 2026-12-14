@@ -79,11 +79,13 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
+
+    var provider = app.Services
+        .GetRequiredService<IApiVersionDescriptionProvider>();
     app.UseSwagger(); //middleware: crea el documento json con las especificaciones del API
     app.UseSwaggerUI(c =>
     {
       //  c.SwaggerEndpoint("/swagger/v1/swagger.json", "v1");
-
         var provider = app.Services
         .GetRequiredService<IApiVersionDescriptionProvider>();
 
@@ -99,6 +101,17 @@ if (app.Environment.IsDevelopment())
         c.DisplayRequestDuration();
         c.EnableDeepLinking();
         c.ShowExtensions();
+    });
+
+    app.UseReDoc(options =>
+    {
+
+        foreach (var description in provider.ApiVersionDescriptions)
+        {
+            options.DocumentTitle = "Pacagroup Technology Services API Market";
+            options.SpecUrl = $"/swagger/{description.GroupName}/swagger.json";
+        }
+        
     });
     //app.MapOpenApi();
 }
