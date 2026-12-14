@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Pacagroup.Ecommerce.Application.DTO;
 using Pacagroup.Ecommerce.Application.Interface.UsesCases;
+using Pacagroup.Ecommerce.Domain.Entities;
 using Pacagroup.Ecommerce.Transversal.Common;
 using Swashbuckle.AspNetCore.Annotations;
 
@@ -115,6 +116,24 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
         public async Task<IActionResult> GetAll()
         {
             var response = await _discountApplication.GetAll();
+
+            if(response.IsSuccess)
+                return Ok(response);
+            else 
+                return BadRequest(response.Message);
+        }
+
+
+
+        [HttpGet("GetAllWithPagination")]
+        [SwaggerOperation(
+            Summary = "Obtiene todos los descuentos de forma paginada",
+            Description = "Retorna un objeto generico con el resultado de la operación"
+        )]
+        [SwaggerResponse(200, "Descuentos encontrados", typeof(ResponsePagination<IEnumerable<DiscountDTO>>))]
+        public async Task<IActionResult> GetAllWithPagination([FromQuery] int pageNumber, int pageSize)
+        {
+            var response = await _discountApplication.GetAllWithPagination(pageNumber, pageSize);
 
             if(response.IsSuccess)
                 return Ok(response);

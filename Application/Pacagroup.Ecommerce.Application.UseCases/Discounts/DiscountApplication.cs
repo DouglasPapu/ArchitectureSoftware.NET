@@ -145,6 +145,34 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
             return response;
         }
 
+        public async Task<ResponsePagination<IEnumerable<DiscountDTO>>> GetAllWithPagination(int pageNumber, int pageSize)
+        {
+            var response = new ResponsePagination<IEnumerable<DiscountDTO>>();
+
+            try
+            {
+
+                var count = await _unitOfWork.Discounts.CountAsync();
+                var discounts = await _unitOfWork.Discounts.GetAllWithPaginationAsync(pageNumber, pageSize);
+                response.Data = _mapper.Map<IEnumerable<DiscountDTO>>(discounts);
+                
+                if(response.Data != null)
+                {
+                    response.PageNumber = pageNumber;
+                    response.TotalPages = (int)Math.Ceiling(count / (double)pageSize);
+                    response.TotalCount = count;
+                    response.IsSuccess = true;
+                    response.Message = "Consulta exitosa";
+                }
+            }
+            catch (Exception ex)
+            {
+                response.Message = ex.Message;
+            }
+
+            return response;
+        }
+
         public async Task<Response<bool>> Update(DiscountDTO discountDTO, CancellationToken cancellationToken = default)
         {
             var response = new Response<bool>();

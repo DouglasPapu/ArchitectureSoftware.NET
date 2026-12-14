@@ -28,9 +28,12 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
         [HttpGet("GetAll")]
         [SwaggerOperation(
             Summary = "Obtiene todas las categorias",
-            Description = "Retorna un objeto generico con el resultado de la operación"
+            Description = "Retorna un objeto generico con el resultado de la operación",
+            OperationId = "GetAll",
+            Tags = new string[] { "GetAll" }
         )]
         [SwaggerResponse(200, "Categorias encontradas", typeof(Response<IEnumerable<CategoryDTO>>))]
+        [SwaggerResponse(404, "No encontró categorías", typeof(Response<IEnumerable<CategoryDTO>>))]
         public async Task<IActionResult> GetAllAsync()
         {
             var response = await _categoryApplication.GetAll();
