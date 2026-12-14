@@ -11,6 +11,7 @@ using WatchDog;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Redis;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.RateLimiter;
 using System.Text.Json.Serialization;
+using Pacagroup.Ecommerce.Infrastructure;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -38,6 +39,7 @@ builder.Services.AddCors(options =>
 
 //builder.Services.AddDomainServices();
 builder.Services.AddPersistenceServices(builder.Configuration);
+builder.Services.AddInfrastructureServices();
 builder.Services.AddApplicationServices();
 builder.Services.AddTransversalServices(builder.Configuration);
 builder.Host.UseSerilog(); //para  que reemplace el de por defecto

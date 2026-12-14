@@ -1,9 +1,11 @@
 using AutoMapper;
 using Pacagroup.Ecommerce.Application.DTO;
+using Pacagroup.Ecommerce.Application.Interface.Infrastructure;
 using Pacagroup.Ecommerce.Application.Interface.Persistence;
 using Pacagroup.Ecommerce.Application.Interface.UsesCases;
 using Pacagroup.Ecommerce.Application.Validator;
 using Pacagroup.Ecommerce.Domain.Entities;
+using Pacagroup.Ecommerce.Domain.Events;
 using Pacagroup.Ecommerce.Transversal.Common;
 
 namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
@@ -15,13 +17,16 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
 
         private readonly IMapper _mapper;
 
+        private readonly IEventBus _eventBus;
+
         private DiscountDTOValidator _discountDTOValidator;
 
-        public DiscountApplication(IUnitOfWork unitOfWork, IMapper mapper, DiscountDTOValidator discountDTOValidator)
+        public DiscountApplication(IUnitOfWork unitOfWork, IMapper mapper, DiscountDTOValidator discountDTOValidator, IEventBus eventBus)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _discountDTOValidator = discountDTOValidator;
+            _eventBus = eventBus;
         }
 
         public async Task<Response<bool>> Create(DiscountDTO discountDTO, CancellationToken cancellationToken = default)
@@ -49,6 +54,10 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
                 {
                     response.IsSuccess = true;
                     response.Message = "Registro Exitoso!!!";
+
+                    // * publish event *
+                    var discountCreatedEvent = _mapper.Map<DiscountCreatedEvent>(discount);
+                    _eventBus.Publish(discountCreatedEvent);
                 }
                 
             }
