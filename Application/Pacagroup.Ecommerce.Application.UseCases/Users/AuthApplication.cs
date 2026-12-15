@@ -3,11 +3,8 @@ using Pacagroup.Ecommerce.Application.DTO;
 using Pacagroup.Ecommerce.Application.Interface.UsesCases;
 using Pacagroup.Ecommerce.Domain.Entities;
 using Pacagroup.Ecommerce.Transversal.Common;
-using Pacagroup.Ecommerce.Transversal.Logging;
-using Pacagroup.Ecommerce.Application.Validator;
-
-using Serilog;
 using Pacagroup.Ecommerce.Application.Interface.Persistence;
+using Microsoft.Extensions.Logging;
 
 namespace Pacagroup.Ecommerce.Application.UseCases.Users
 {
@@ -17,31 +14,20 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Users
         private readonly IJwtService _jwtService;
         private readonly IMapper _mapper;
 
-        private readonly IAppLogger<AuthApplication> _logger;
+        private readonly ILogger<AuthApplication> _logger;
 
-        private readonly UserDTOValidator _userDTOValidator;
-
-        public AuthApplication(IUnitOfWork unitOfWork, IJwtService jwtService, IMapper mapper, IAppLogger<AuthApplication> logger, UserDTOValidator userDTOValidator)
+        public AuthApplication(IUnitOfWork unitOfWork, IJwtService jwtService, IMapper mapper, ILogger<AuthApplication> logger)
         {
             _unitOfWork = unitOfWork;
             _jwtService = jwtService;
             _mapper = mapper;
             _logger = logger;
-            _userDTOValidator = userDTOValidator;
         }
 
         public async Task<Response<TokenDTO>> SignInAsync(SignInDTO SignInDTO)
         {
             var response = new Response<TokenDTO>();
-            var validation = _userDTOValidator.Validate(new UserDTO() { UserName = SignInDTO.Email,  Password = SignInDTO.Password } );
-
-            if (!validation.IsValid)
-            {
-                response.Message = "Errores de Validación";
-                response.Errors = validation.Errors;
-                return response;
-            }
-            
+         
             var user = await _unitOfWork.Users.GetByEmailAsync(SignInDTO.Email);
             if (user == null)
             {

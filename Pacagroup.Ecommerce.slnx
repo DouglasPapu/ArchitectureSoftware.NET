@@ -3,7 +3,6 @@
     <Project Path="Application/Pacagroup.Ecommerce.Application.DTO/Pacagroup.Ecommerce.Application.DTO.csproj" />
     <Project Path="Application/Pacagroup.Ecommerce.Application.Interface/Pacagroup.Ecommerce.Application.Interface.csproj" />
     <Project Path="Application/Pacagroup.Ecommerce.Application.UseCases/Pacagroup.Ecommerce.Application.UseCases.csproj" />
-    <Project Path="Application/Pacagroup.Ecommerce.Application.Validator/Pacagroup.Ecommerce.Application.Validator.csproj" />
   </Folder>
   <Folder Name="/Domain/">
     <Project Path="Domain/Pacagroup.Ecommerce.Domain/Pacagroup.Ecommerce.Domain.csproj" />
@@ -19,6 +18,5 @@
   </Folder>
   <Folder Name="/Transversal/">
     <Project Path="Transversal/Pacagroup.Ecommerce.Transversal.Common/Pacagroup.Ecommerce.Transversal.Common.csproj" />
-    <Project Path="Transversal/Pacagroup.Ecommerce.Transversal.Logging/Pacagroup.Ecommerce.Transversal.Logging.csproj" />
   </Folder>
 </Solution>

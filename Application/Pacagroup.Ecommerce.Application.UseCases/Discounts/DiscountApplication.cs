@@ -4,7 +4,6 @@ using Pacagroup.Ecommerce.Application.DTO;
 using Pacagroup.Ecommerce.Application.Interface.Infrastructure;
 using Pacagroup.Ecommerce.Application.Interface.Persistence;
 using Pacagroup.Ecommerce.Application.Interface.UsesCases;
-using Pacagroup.Ecommerce.Application.Validator;
 using Pacagroup.Ecommerce.Domain.Entities;
 using Pacagroup.Ecommerce.Domain.Events;
 using Pacagroup.Ecommerce.Transversal.Common;
@@ -20,15 +19,12 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
 
         private readonly IEventBus _eventBus;
 
-        private DiscountDTOValidator _discountDTOValidator;
-
         private INotification _notification;
 
-        public DiscountApplication(IUnitOfWork unitOfWork, IMapper mapper, DiscountDTOValidator discountDTOValidator, IEventBus eventBus, INotification notification)
+        public DiscountApplication(IUnitOfWork unitOfWork, IMapper mapper, IEventBus eventBus, INotification notification)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
-            _discountDTOValidator = discountDTOValidator;
             _eventBus = eventBus;
             _notification = notification;
         }
@@ -36,15 +32,6 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
         public async Task<Response<bool>> Create(DiscountDTO discountDTO, CancellationToken cancellationToken = default)
         {
             var response = new Response<bool>();
-
-            var validation = await _discountDTOValidator.ValidateAsync(discountDTO, cancellationToken);
-
-            if (!validation.IsValid)
-            {
-                response.Message = "Errores de Validación";
-                response.Errors = validation.Errors;
-                return response;
-            }
 
             var discount = _mapper.Map<Discount>(discountDTO);
 
@@ -144,15 +131,6 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
         public async Task<Response<bool>> Update(DiscountDTO discountDTO, CancellationToken cancellationToken = default)
         {
             var response = new Response<bool>();
-
-            var validation = await _discountDTOValidator.ValidateAsync(discountDTO, cancellationToken);
-
-            if (!validation.IsValid)
-            {
-                response.Message = "Errores de Validación";
-                response.Errors = validation.Errors;
-                return response;
-            }
 
             var discount = _mapper.Map<Discount>(discountDTO);
 
