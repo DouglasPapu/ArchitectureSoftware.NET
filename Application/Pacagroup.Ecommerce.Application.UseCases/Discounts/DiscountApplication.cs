@@ -37,43 +37,34 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
         {
             var response = new Response<bool>();
 
-            try
+            var validation = await _discountDTOValidator.ValidateAsync(discountDTO, cancellationToken);
+
+            if (!validation.IsValid)
             {
+                response.Message = "Errores de Validación";
+                response.Errors = validation.Errors;
+                return response;
+            }
 
-                var validation = await _discountDTOValidator.ValidateAsync(discountDTO, cancellationToken);
+            var discount = _mapper.Map<Discount>(discountDTO);
 
-                if (!validation.IsValid)
-                {
-                    response.Message = "Errores de Validación";
-                    response.Errors = validation.Errors;
-                    return response;
-                }
+            await _unitOfWork.Discounts.InsertAsync(discount);
+            response.Data = await _unitOfWork.Save(cancellationToken) > 0;
 
-                var discount = _mapper.Map<Discount>(discountDTO);
+            if (response.Data)
+            {
+                response.IsSuccess = true;
+                response.Message = "Registro Exitoso!!!";
 
-                await _unitOfWork.Discounts.InsertAsync(discount);
-                response.Data = await _unitOfWork.Save(cancellationToken) > 0;
+                // * publish event *
+                var discountCreatedEvent = _mapper.Map<DiscountCreatedEvent>(discount);
+                _eventBus.Publish(discountCreatedEvent);
 
-                if (response.Data)
-                {
-                    response.IsSuccess = true;
-                    response.Message = "Registro Exitoso!!!";
+                //send email
+                await _notification.SendMailAsync(response.Message, JsonSerializer.Serialize(discount), cancellationToken);
 
-                    // * publish event *
-                    var discountCreatedEvent = _mapper.Map<DiscountCreatedEvent>(discount);
-                    _eventBus.Publish(discountCreatedEvent);
-
-                    //send email
-                    await _notification.SendMailAsync(response.Message, JsonSerializer.Serialize(discount), cancellationToken);
-
-                }
+            }
                 
-            }
-            catch (Exception ex)
-            {
-                response.Message = ex.Message;
-                await _notification.SendMailAsync(response.Message, JsonSerializer.Serialize(response), cancellationToken);
-            }
 
             return response;
         }
@@ -81,21 +72,13 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
         public async Task<Response<bool>> Delete(int id, CancellationToken cancellationToken = default)
         {
             var response = new Response<bool>();
-            try
-            {
-                await _unitOfWork.Discounts.DeleteAsync(id.ToString());
-                response.Data = await _unitOfWork.Save(cancellationToken) > 0;
+            await _unitOfWork.Discounts.DeleteAsync(id.ToString());
+            response.Data = await _unitOfWork.Save(cancellationToken) > 0;
 
-                if (response.Data)
-                {
-                    response.IsSuccess = true;
-                    response.Message = "Eliminación Exitosa!!!";
-                }
-
-            }
-            catch (System.Exception ex)
+            if (response.Data)
             {
-                response.Message = ex.Message;
+                response.IsSuccess = true;
+                response.Message = "Eliminación Exitosa!!!";
             }
 
             return response;
@@ -105,25 +88,18 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
         {
             var response = new Response<DiscountDTO>();
 
-            try
+            var discount = await _unitOfWork.Discounts.GetAsync(id, cancellationToken);
+
+            if(discount is null)
             {
-                var discount = await _unitOfWork.Discounts.GetAsync(id, cancellationToken);
-
-                if(discount is null)
-                {
-                    response.IsSuccess = true;
-                    response.Message = "Descuento no existe...";
-                    return response;
-                }
-
-                response.Data = _mapper.Map<DiscountDTO>(discount);
                 response.IsSuccess = true;
-                response.Message = "Consulta Exitosa!!!";
+                response.Message = "Descuento no existe...";
+                return response;
             }
-            catch (System.Exception ex)
-            {
-                response.Message = ex.Message;
-            }
+
+            response.Data = _mapper.Map<DiscountDTO>(discount);
+            response.IsSuccess = true;
+            response.Message = "Consulta Exitosa!!!";
             
             return response;
         }
@@ -132,23 +108,14 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
         {
             var response = new Response<List<DiscountDTO>>();
 
-            try
-            {
+            var discounts = await _unitOfWork.Discounts.GetAllAsync(cancellationToken);
+            response.Data = _mapper.Map<List<DiscountDTO>>(discounts);
 
-                var discounts = await _unitOfWork.Discounts.GetAllAsync(cancellationToken);
-                response.Data = _mapper.Map<List<DiscountDTO>>(discounts);
-
-                if(response.Data is not null)
-                {
-                    response.IsSuccess = true;
-                    response.Message = "Consulta Exitosa!!!";
-                    return response;
-                }
-                
-            }
-            catch (System.Exception ex)
+            if(response.Data is not null)
             {
-                response.Message = ex.Message;
+                response.IsSuccess = true;
+                response.Message = "Consulta Exitosa!!!";
+                return response;
             }
 
             return response;
@@ -158,25 +125,17 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
         {
             var response = new ResponsePagination<IEnumerable<DiscountDTO>>();
 
-            try
+            var count = await _unitOfWork.Discounts.CountAsync();
+            var discounts = await _unitOfWork.Discounts.GetAllWithPaginationAsync(pageNumber, pageSize);
+            response.Data = _mapper.Map<IEnumerable<DiscountDTO>>(discounts);
+            
+            if(response.Data != null)
             {
-
-                var count = await _unitOfWork.Discounts.CountAsync();
-                var discounts = await _unitOfWork.Discounts.GetAllWithPaginationAsync(pageNumber, pageSize);
-                response.Data = _mapper.Map<IEnumerable<DiscountDTO>>(discounts);
-                
-                if(response.Data != null)
-                {
-                    response.PageNumber = pageNumber;
-                    response.TotalPages = (int)Math.Ceiling(count / (double)pageSize);
-                    response.TotalCount = count;
-                    response.IsSuccess = true;
-                    response.Message = "Consulta exitosa";
-                }
-            }
-            catch (Exception ex)
-            {
-                response.Message = ex.Message;
+                response.PageNumber = pageNumber;
+                response.TotalPages = (int)Math.Ceiling(count / (double)pageSize);
+                response.TotalCount = count;
+                response.IsSuccess = true;
+                response.Message = "Consulta exitosa";
             }
 
             return response;
@@ -186,33 +145,24 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
         {
             var response = new Response<bool>();
 
-            try
+            var validation = await _discountDTOValidator.ValidateAsync(discountDTO, cancellationToken);
+
+            if (!validation.IsValid)
             {
-
-                var validation = await _discountDTOValidator.ValidateAsync(discountDTO, cancellationToken);
-
-                if (!validation.IsValid)
-                {
-                    response.Message = "Errores de Validación";
-                    response.Errors = validation.Errors;
-                    return response;
-                }
-
-                var discount = _mapper.Map<Discount>(discountDTO);
-
-                await _unitOfWork.Discounts.UpdateAsync(discount);
-                response.Data = await _unitOfWork.Save(cancellationToken) > 0;
-
-                if (response.Data)
-                {
-                    response.IsSuccess = true;
-                    response.Message = "Actualización Exitoso!!!";
-                }
-                
+                response.Message = "Errores de Validación";
+                response.Errors = validation.Errors;
+                return response;
             }
-            catch (Exception ex)
+
+            var discount = _mapper.Map<Discount>(discountDTO);
+
+            await _unitOfWork.Discounts.UpdateAsync(discount);
+            response.Data = await _unitOfWork.Save(cancellationToken) > 0;
+
+            if (response.Data)
             {
-                response.Message = ex.Message;
+                response.IsSuccess = true;
+                response.Message = "Actualización Exitoso!!!";
             }
 
             return response;

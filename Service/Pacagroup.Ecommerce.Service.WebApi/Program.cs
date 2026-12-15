@@ -12,6 +12,8 @@ using Pacagroup.Ecommerce.Service.WebApi.Modules.Redis;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.RateLimiter;
 using System.Text.Json.Serialization;
 using Pacagroup.Ecommerce.Infrastructure;
+using Pacagroup.Ecommerce.Service.WebApi.Modules.Middleware;
+using Pacagroup.Ecommerce.Service.WebApi.Modules.Injection;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -42,6 +44,8 @@ builder.Services.AddPersistenceServices(builder.Configuration);
 builder.Services.AddInfrastructureServices();
 builder.Services.AddApplicationServices();
 builder.Services.AddTransversalServices(builder.Configuration);
+builder.Services.AddInjectionAPI();
+
 builder.Host.UseSerilog(); //para  que reemplace el de por defecto
 
 builder.Services.AddAuth(builder.Configuration);
@@ -137,6 +141,8 @@ app.MapHealthChecksUI();
 //     Predicate = _ => true,
 //     ResponseWriter = UIResponseWriter.WriteHealthCheckUIResponse
 // });
+
+app.AddMiddleware();
 
 try
 {
