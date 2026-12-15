@@ -41,6 +41,7 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Users
                 response.Errors = validation.Errors;
                 return response;
             }
+            
             var user = await _unitOfWork.Users.GetByEmailAsync(SignInDTO.Email);
             if (user == null)
             {

@@ -3,6 +3,8 @@ using AutoMapper;
 using Pacagroup.Ecommerce.Domain.Entities;
 using Pacagroup.Ecommerce.Application.DTO;
 using Pacagroup.Ecommerce.Domain.Events;
+using Pacagroup.Ecommerce.Application.UseCases.Customers.Commands.CreateCustomerCommand;
+using Pacagroup.Ecommerce.Application.UseCases.Customers.Commands.UpdateCustomerCommand;
 
 
 namespace Pacagroup.Ecommerce.Application.UseCases.Common.Mappings
@@ -22,6 +24,9 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Common.Mappings
             CreateMap<Category, CategoryDTO>().ReverseMap();
             CreateMap<Discount, DiscountDTO>().ReverseMap();
             CreateMap<Discount, DiscountCreatedEvent>().ReverseMap();
+
+            CreateMap<Customer, CreateCustomerCommand>().ReverseMap();
+            CreateMap<Customer, UpdateCustomerCommand>().ReverseMap(); 
 
             
             //CreateMap<Customer, CustomerDto>().ReverseMap()
