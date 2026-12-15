@@ -25,6 +25,7 @@ namespace Pacagroup.Ecommerce.Application.UseCases
                 cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
                 cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>));
                 cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
+                cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(PerformanceBehavior<,>));
             });
 
             services.AddAutoMapper(cfg => {}, Assembly.GetExecutingAssembly());
