@@ -21,12 +21,12 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
 
         private INotification _notification;
 
-        public DiscountApplication(IUnitOfWork unitOfWork, IMapper mapper, IEventBus eventBus, INotification notification)
+        public DiscountApplication(IUnitOfWork unitOfWork, IMapper mapper, IEventBus eventBus)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _eventBus = eventBus;
-            _notification = notification;
+            //_notification = notification;
         }
 
         public async Task<Response<bool>> Create(DiscountDTO discountDTO, CancellationToken cancellationToken = default)
@@ -48,7 +48,7 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
                 _eventBus.Publish(discountCreatedEvent);
 
                 //send email
-                await _notification.SendMailAsync(response.Message, JsonSerializer.Serialize(discount), cancellationToken);
+               // await _notification.SendMailAsync(response.Message, JsonSerializer.Serialize(discount), cancellationToken);
 
             }
                 

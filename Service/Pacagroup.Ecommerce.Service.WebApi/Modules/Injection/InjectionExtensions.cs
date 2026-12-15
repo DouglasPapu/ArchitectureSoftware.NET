@@ -1,4 +1,6 @@
+using Pacagroup.Ecommerce.Application.Interface.Presentation;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.GlobalException;
+using Pacagroup.Ecommerce.Service.WebApi.Services;
 
 namespace Pacagroup.Ecommerce.Service.WebApi.Modules.Injection
 {
@@ -8,6 +10,7 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Modules.Injection
         {
 
             services.AddTransient<GlobalExceptionHandler>();
+            services.AddScoped<ICurrentUser, CurrentUser>();
             
             return services;
         }

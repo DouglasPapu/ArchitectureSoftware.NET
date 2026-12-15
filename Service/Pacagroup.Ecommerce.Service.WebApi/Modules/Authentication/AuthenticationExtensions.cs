@@ -13,7 +13,9 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Modules.Authentication
             
             //JWT Configuration
             var jwtSettings = configuration.GetSection("Jwt");
-            Console.Write(jwtSettings);
+            //Console.Write(jwtSettings);
+
+            services.AddHttpContextAccessor(); //permite acceder al objeto HttpContext que encapsula toda la info de una solicitud individual.
 
             //validamos el token que viene de las peticiones
             services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -30,6 +32,18 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Modules.Authentication
                     ValidAudience = jwtSettings["Audience"], //audiencia configurada
                     IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtSettings["Key"]!)), //clave secreta
                     ClockSkew = TimeSpan.Zero //elimina la tolerancia
+                };
+
+                options.Events = new JwtBearerEvents
+                {
+                  OnAuthenticationFailed = context =>
+                  {
+                      if(context.Exception.GetType() == typeof(SecurityTokenExpiredException))
+                      {
+                          context.Response.Headers.Append("Token-Expired", "true");
+                      }
+                      return Task.CompletedTask;
+                  } 
                 };
 
             });
