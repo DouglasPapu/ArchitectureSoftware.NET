@@ -41,38 +41,30 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Users
                 response.Errors = validation.Errors;
                 return response;
             }
-
-            try
+            var user = await _unitOfWork.Users.GetByEmailAsync(SignInDTO.Email);
+            if (user == null)
             {
-                var user = await _unitOfWork.Users.GetByEmailAsync(SignInDTO.Email);
-                if (user == null)
-                {
-                    response.Message = "Email no existe o no se encuentra registrado";
-                    _logger.LogError("Failed to validate email. Error: {message}", response.Message);
-                    return response;
-                }
+                response.Message = "Email no existe o no se encuentra registrado";
+                _logger.LogError("Failed to validate email. Error: {message}", response.Message);
+                return response;
+            }
 
-                var isValidPassword = await _unitOfWork.Users.CheckPasswordAsync(user, SignInDTO.Password);
-                if (!isValidPassword)
-                {
-                    response.Message = "Credenciales inválidas";
-                    return response;
-                }
+            var isValidPassword = await _unitOfWork.Users.CheckPasswordAsync(user, SignInDTO.Password);
+            if (!isValidPassword)
+            {
+                response.Message = "Credenciales inválidas";
+                return response;
+            }
 
-                var token = _jwtService.GenerateToken(user);
-                response.Data = new TokenDTO
-                {
-                    AccessToken = token,
-                    ExpiresIn = 3600
-                };
+            var token = _jwtService.GenerateToken(user);
+            response.Data = new TokenDTO
+            {
+                AccessToken = token,
+                ExpiresIn = 3600
+            };
 
                 response.IsSuccess = true;
                 response.Message = "Autenticación exitosa";
-            }
-            catch (Exception e)
-            {
-                response.Message = e.Message;
-            }
 
             return response;
         }
@@ -80,28 +72,22 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Users
         public async Task<Response<bool>> SignUpAsync(SignUpDTO SignUpDTO)
         {
             var response = new Response<bool>();
-            try
-            {
-                var existingUser = await _unitOfWork.Users.GetByEmailAsync(SignUpDTO.Email);
-                if (existingUser != null)
-                {
-                    response.Message = "El usuario ya existe";
-                    return response;
-                }
 
-                var user = _mapper.Map<User>(SignUpDTO);
-                response.Data = await _unitOfWork.Users.CreateUserAsync(user, SignUpDTO.Password);
-
-                if (response.Data)
-                {
-                    response.IsSuccess = true;
-                    response.Message = "Usuario creado exitosamente";
-                }
-            }
-            catch (Exception e)
+            var existingUser = await _unitOfWork.Users.GetByEmailAsync(SignUpDTO.Email);
+            if (existingUser != null)
             {
-                response.Message = e.Message;
+                response.Message = "El usuario ya existe";
+                return response;
             }
+
+            var user = _mapper.Map<User>(SignUpDTO);
+            response.Data = await _unitOfWork.Users.CreateUserAsync(user, SignUpDTO.Password);
+
+            if (response.Data)
+            {
+                response.IsSuccess = true;
+                response.Message = "Usuario creado exitosamente";
+                }
 
             return response;
         }
