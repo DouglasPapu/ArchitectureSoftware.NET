@@ -23,7 +23,7 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Common.Behaviors
             var response = await next();
 
             //post step
-             _logger.LogInformation("Clean Architecture Request Handling: {name} {@request}", typeof(TRequest).Name, JsonSerializer.Serialize(response));
+             _logger.LogInformation("Clean Architecture Response Handling: {name} {@request}", typeof(TRequest).Name, JsonSerializer.Serialize(response));
 
              return response;
         }
