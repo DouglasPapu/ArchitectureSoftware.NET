@@ -4,6 +4,10 @@ using Pacagroup.Ecommerce.Application.Interface.Infrastructure;
 using Pacagroup.Ecommerce.Infrastructure.EventBus;
 using Pacagroup.Ecommerce.Infrastructure.EventBus.Options;
 using Microsoft.Extensions.Options;
+using SendGrid.Extensions.DependencyInjection;
+using Pacagroup.Ecommerce.Infrastructure.Notification.Options;
+using SendGrid;
+using Pacagroup.Ecommerce.Infrastructure.Notification;
 
 namespace Pacagroup.Ecommerce.Infrastructure
 {
@@ -37,6 +41,28 @@ namespace Pacagroup.Ecommerce.Infrastructure
                 });
             });
 
+
+            //SendGrid 
+
+            services.AddScoped<INotification, NotificationSendGrid>();
+
+            //Todo esto recibe el nombre de patrón de control y se apoya en DI. Porque en lugar de que el cliente decide de que se está creando una instancia
+            //la DI determina qué se devolverá
+            services.ConfigureOptions<SendgridOptionsSetup>();
+
+            // SendgridOptions? sendgridOptions = services.BuildServiceProvider()
+            // .GetRequiredService<IOptions<SendgridOptions>>()
+            // .Value;
+
+            // services.AddSendGrid((option) =>
+            // {
+            //     option.ApiKey = sendgridOptions.Apikey;
+            // });
+
+            services.AddSendGrid((serviceProvider, sendGridOptions) =>
+            {
+                sendGridOptions.ApiKey = serviceProvider.GetRequiredService<IOptions<SendgridOptions>>().Value.Apikey;
+            });
 
             return services;
         }
