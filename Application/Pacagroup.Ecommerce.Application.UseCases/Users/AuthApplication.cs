@@ -3,11 +3,9 @@ using Pacagroup.Ecommerce.Application.DTO;
 using Pacagroup.Ecommerce.Application.Interface.UsesCases;
 using Pacagroup.Ecommerce.Domain.Entities;
 using Pacagroup.Ecommerce.Transversal.Common;
-using Pacagroup.Ecommerce.Transversal.Logging;
 using Pacagroup.Ecommerce.Application.Validator;
-
-using Serilog;
 using Pacagroup.Ecommerce.Application.Interface.Persistence;
+using Microsoft.Extensions.Logging;
 
 namespace Pacagroup.Ecommerce.Application.UseCases.Users
 {
@@ -17,11 +15,11 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Users
         private readonly IJwtService _jwtService;
         private readonly IMapper _mapper;
 
-        private readonly IAppLogger<AuthApplication> _logger;
+        private readonly ILogger<AuthApplication> _logger;
 
         private readonly UserDTOValidator _userDTOValidator;
 
-        public AuthApplication(IUnitOfWork unitOfWork, IJwtService jwtService, IMapper mapper, IAppLogger<AuthApplication> logger, UserDTOValidator userDTOValidator)
+        public AuthApplication(IUnitOfWork unitOfWork, IJwtService jwtService, IMapper mapper, ILogger<AuthApplication> logger, UserDTOValidator userDTOValidator)
         {
             _unitOfWork = unitOfWork;
             _jwtService = jwtService;

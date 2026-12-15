@@ -1,6 +1,8 @@
+using MediatR;
 using Microsoft.Extensions.DependencyInjection;
 using Pacagroup.Ecommerce.Application.Interface.UsesCases;
 using Pacagroup.Ecommerce.Application.UseCases.Categories;
+using Pacagroup.Ecommerce.Application.UseCases.Common.Behaviors;
 using Pacagroup.Ecommerce.Application.UseCases.Customers;
 using Pacagroup.Ecommerce.Application.UseCases.Discounts;
 using Pacagroup.Ecommerce.Application.UseCases.Users;
@@ -18,6 +20,7 @@ namespace Pacagroup.Ecommerce.Application.UseCases
             services.AddMediatR(cfg =>
             {
                 cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly());
+                cfg.AddBehavior(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>));
             });
 
             services.AddAutoMapper(cfg => {}, Assembly.GetExecutingAssembly());

@@ -3,7 +3,6 @@ using Pacagroup.Ecommerce.Application.UseCases;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Swagger;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Authentication;
 using Serilog;
-using Pacagroup.Ecommerce.Transversal.Logging;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Versioning;
 using Asp.Versioning.ApiExplorer;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Watch;
@@ -43,7 +42,7 @@ builder.Services.AddCors(options =>
 builder.Services.AddPersistenceServices(builder.Configuration);
 builder.Services.AddInfrastructureServices();
 builder.Services.AddApplicationServices();
-builder.Services.AddTransversalServices(builder.Configuration);
+//builder.Services.AddTransversalServices(builder.Configuration);
 builder.Services.AddInjectionAPI();
 
 builder.Host.UseSerilog(); //para  que reemplace el de por defecto

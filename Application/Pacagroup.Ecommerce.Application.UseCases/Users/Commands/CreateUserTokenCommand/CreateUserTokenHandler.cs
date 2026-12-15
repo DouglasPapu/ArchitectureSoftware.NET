@@ -1,9 +1,9 @@
 using AutoMapper;
 using MediatR;
+using Microsoft.Extensions.Logging;
 using Pacagroup.Ecommerce.Application.DTO;
 using Pacagroup.Ecommerce.Application.Interface.Persistence;
 using Pacagroup.Ecommerce.Transversal.Common;
-using Pacagroup.Ecommerce.Transversal.Logging;
 
 namespace Pacagroup.Ecommerce.Application.UseCases.Users.Commands.CreateUserTokenCommand
 {
@@ -13,11 +13,11 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Users.Commands.CreateUserToke
 
         private readonly IMapper _mapper;
 
-        private readonly IAppLogger<AuthApplication> _logger;
+        private readonly ILogger<AuthApplication> _logger;
 
         private readonly IJwtService _jwtService;
 
-        public CreateUserTokenHandler(IUnitOfWork unitOfWork, IMapper mapper, IAppLogger<AuthApplication> logger, IJwtService jwtService)
+        public CreateUserTokenHandler(IUnitOfWork unitOfWork, IMapper mapper, ILogger<AuthApplication> logger, IJwtService jwtService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
