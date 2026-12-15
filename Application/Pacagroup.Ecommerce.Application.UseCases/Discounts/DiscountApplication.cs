@@ -1,3 +1,4 @@
+using System.Text.Json;
 using AutoMapper;
 using Pacagroup.Ecommerce.Application.DTO;
 using Pacagroup.Ecommerce.Application.Interface.Infrastructure;
@@ -21,12 +22,15 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
 
         private DiscountDTOValidator _discountDTOValidator;
 
-        public DiscountApplication(IUnitOfWork unitOfWork, IMapper mapper, DiscountDTOValidator discountDTOValidator, IEventBus eventBus)
+        private INotification _notification;
+
+        public DiscountApplication(IUnitOfWork unitOfWork, IMapper mapper, DiscountDTOValidator discountDTOValidator, IEventBus eventBus, INotification notification)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _discountDTOValidator = discountDTOValidator;
             _eventBus = eventBus;
+            _notification = notification;
         }
 
         public async Task<Response<bool>> Create(DiscountDTO discountDTO, CancellationToken cancellationToken = default)
@@ -58,12 +62,17 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
                     // * publish event *
                     var discountCreatedEvent = _mapper.Map<DiscountCreatedEvent>(discount);
                     _eventBus.Publish(discountCreatedEvent);
+
+                    //send email
+                    await _notification.SendMailAsync(response.Message, JsonSerializer.Serialize(discount), cancellationToken);
+
                 }
                 
             }
             catch (Exception ex)
             {
                 response.Message = ex.Message;
+                await _notification.SendMailAsync(response.Message, JsonSerializer.Serialize(response), cancellationToken);
             }
 
             return response;
