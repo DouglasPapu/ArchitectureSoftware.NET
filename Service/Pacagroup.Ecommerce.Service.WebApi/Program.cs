@@ -132,7 +132,7 @@ app.UseAuthentication(); //agrega el middleware de autenticación al pipeline de
 app.UseAuthorization();
 
 app.UseRateLimiter();
-
+app.UseRequestTimeouts();
 app.MapControllers();
 app.MapHealthChecksUI();
 // app.MapHealthChecks("/health", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
