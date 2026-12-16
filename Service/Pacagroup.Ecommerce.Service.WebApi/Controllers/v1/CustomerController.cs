@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Pacagroup.Ecommerce.Application.Interface.UsesCases;
 using Pacagroup.Ecommerce.Application.DTO;
-using Swashbuckle.AspNetCore.Annotations;
 using Pacagroup.Ecommerce.Transversal.Common;
 using Microsoft.AspNetCore.Authorization;
 using Asp.Versioning;
@@ -12,7 +11,7 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v1
     [Authorize]      
     [ApiController]
     [Route("api/v{version:apiVersion}/[controller]")] //Decorador
-    [SwaggerTag("Operaciones relacionadas con clientes")]
+    [Tags("Operaciones relacionadas con clientes")]
     [ApiVersion("1.0", Deprecated = true)]
     public class CustomerController : ControllerBase
     {
@@ -25,11 +24,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v1
         }
 
         [HttpPost("InsertAsync")]
-        [SwaggerOperation(
-            Summary = "Registra un cliente",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Cliente registrado", typeof(Response<bool>))]
+        [EndpointSummary("Registra un cliente")]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> InsertAsync([FromBody] CustomerDTO customerDTO)
         {
             if(customerDTO == null)
@@ -44,11 +40,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v1
         }
 
         [HttpPut("UpdateAsync/{customerId}")]
-        [SwaggerOperation(
-            Summary = "Actualizar un cliente",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Cliente actualizado", typeof(Response<bool>))]
+        [EndpointSummary("Actualizar un cliente")]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> UpdateAsync([FromRoute] string customerId, [FromBody] CustomerDTO customerDTO)
         {
             if(customerDTO == null)
@@ -69,11 +62,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v1
 
 
         [HttpDelete("DeleteAsync/{customerId}")]
-        [SwaggerOperation(
-            Summary = "Eliminar un cliente dado un ID",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Cliente eliminado", typeof(Response<bool>))]
+        [EndpointSummary("Eliminar un cliente")]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> DeleteAsync([FromRoute] string customerId)
         {
             if(String.IsNullOrEmpty(customerId))
@@ -89,11 +79,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v1
 
 
         [HttpGet("GetAsync/{customerId}")]
-        [SwaggerOperation(
-            Summary = "Obtiene un cliente",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Cliente encontrado", typeof(Response<bool>))]
+        [EndpointSummary("Obtener un cliente")]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAsync([FromRoute] string customerId)
         {
             if(String.IsNullOrEmpty(customerId))
@@ -108,11 +95,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v1
         }
 
         [HttpGet("GetAllAsync")]
-        [SwaggerOperation(
-            Summary = "Obtiene todos los clientes",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Clientes encontrados", typeof(Response<bool>))]
+        [EndpointSummary("Obtener todos los clientes")]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAllAsync()
         {
             var response = await _customerApplication.GetAllAsync();

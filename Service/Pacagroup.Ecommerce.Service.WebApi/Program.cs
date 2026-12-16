@@ -1,10 +1,9 @@
 using Pacagroup.Ecommerce.Infrastructure.Repository;
 using Pacagroup.Ecommerce.Application.UseCases;
-using Pacagroup.Ecommerce.Service.WebApi.Modules.Swagger;
+using Pacagroup.Ecommerce.Service.WebApi.Modules.OpenAPI;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Authentication;
 using Serilog;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Versioning;
-using Asp.Versioning.ApiExplorer;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Watch;
 using WatchDog;
 using Pacagroup.Ecommerce.Service.WebApi.Modules.Redis;
@@ -24,8 +23,7 @@ builder.Services.AddControllers().AddJsonOptions(opts =>
     var enumConverter = new JsonStringEnumConverter();
     opts.JsonSerializerOptions.Converters.Add(enumConverter);
 });
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+
 
 var myPolicy = "policyApiEcommerce";
 
@@ -49,7 +47,7 @@ builder.Host.UseSerilog(); //para  que reemplace el de por defecto
 
 builder.Services.AddAuth(builder.Configuration);
 builder.Services.AddVersioning();
-builder.Services.AddSwagger();
+builder.Services.AddOpenAPIDocumentation();
 
 //builder.Services.AddHealthCheck(builder.Configuration);
 builder.Services.AddWatchDog(builder.Configuration);
@@ -82,41 +80,7 @@ var app = builder.Build();
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
-
-    var provider = app.Services
-        .GetRequiredService<IApiVersionDescriptionProvider>();
-    app.UseSwagger(); //middleware: crea el documento json con las especificaciones del API
-    app.UseSwaggerUI(c =>
-    {
-      //  c.SwaggerEndpoint("/swagger/v1/swagger.json", "v1");
-        var provider = app.Services
-        .GetRequiredService<IApiVersionDescriptionProvider>();
-
-        foreach (var description in provider.ApiVersionDescriptions)
-        {
-            c.SwaggerEndpoint(
-                $"/swagger/{description.GroupName}/swagger.json",
-                description.GroupName.ToUpperInvariant()
-            );
-        }
-
-        c.RoutePrefix = "swagger";
-        c.DisplayRequestDuration();
-        c.EnableDeepLinking();
-        c.ShowExtensions();
-    });
-
-    app.UseReDoc(options =>
-    {
-
-        foreach (var description in provider.ApiVersionDescriptions)
-        {
-            options.DocumentTitle = "Pacagroup Technology Services API Market";
-            options.SpecUrl = $"/swagger/{description.GroupName}/swagger.json";
-        }
-        
-    });
-    //app.MapOpenApi();
+    app.UseOpenAPIDocumentation();
 }
 
 
