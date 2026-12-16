@@ -1,10 +1,10 @@
 using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http.Timeouts;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using Pacagroup.Ecommerce.Application.DTO;
 using Pacagroup.Ecommerce.Application.Interface.UsesCases;
-using Pacagroup.Ecommerce.Domain.Entities;
 using Pacagroup.Ecommerce.Transversal.Common;
 using Swashbuckle.AspNetCore.Annotations;
 
@@ -97,9 +97,10 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
             Description = "Retorna un objeto generico con el resultado de la operación"
         )]
         [SwaggerResponse(200, "Descuento encontrado", typeof(Response<bool>))]
+        [RequestTimeout("CustomPolicy")]
         public async Task<IActionResult> Get(int id)
         {
-            var response = await _discountApplication.Get(id);
+            var response = await _discountApplication.Get(id, HttpContext.RequestAborted);
 
             if(response.IsSuccess)
                 return Ok(response);
@@ -115,7 +116,7 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
         [SwaggerResponse(200, "Descuentos encontrados", typeof(Response<bool>))]
         public async Task<IActionResult> GetAll()
         {
-            var response = await _discountApplication.GetAll();
+            var response = await _discountApplication.GetAll(HttpContext.RequestAborted); //notificamos cuando se cancela la petición
 
             if(response.IsSuccess)
                 return Ok(response);
