@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 using Pacagroup.Ecommerce.Application.DTO;
 using Pacagroup.Ecommerce.Application.Interface.UsesCases;
 using Pacagroup.Ecommerce.Transversal.Common;
-using Swashbuckle.AspNetCore.Annotations;
 using Microsoft.AspNetCore.RateLimiting;
 
 namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
@@ -13,7 +12,7 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
     [EnableRateLimiting("fixedWindow")]   
     [ApiController]
     [Route("api/v{version:apiVersion}/[controller]")]
-    [SwaggerTag("Operaciones relacionadas con categorias")]
+    [Tags("Operaciones relacionadas con categorias")]
     [ApiVersion("2.0")]
     public class CategoryController : ControllerBase
     {
@@ -26,14 +25,9 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
         }
 
         [HttpGet("GetAll")]
-        [SwaggerOperation(
-            Summary = "Obtiene todas las categorias",
-            Description = "Retorna un objeto generico con el resultado de la operación",
-            OperationId = "GetAll",
-            Tags = new string[] { "GetAll" }
-        )]
-        [SwaggerResponse(200, "Categorias encontradas", typeof(Response<IEnumerable<CategoryDTO>>))]
-        [SwaggerResponse(404, "No encontró categorías", typeof(Response<IEnumerable<CategoryDTO>>))]
+        [EndpointSummary("Obtiene todas las categorias")]
+        [ProducesResponseType(typeof(Response<IEnumerable<CategoryDTO>>), StatusCodes.Status200OK)]
+        [ProducesResponseType(typeof(Response<IEnumerable<CategoryDTO>>), StatusCodes.Status400BadRequest)]
         public async Task<IActionResult> GetAllAsync()
         {
             var response = await _categoryApplication.GetAll();

@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Pacagroup.Ecommerce.Application.DTO;
 using Pacagroup.Ecommerce.Application.Interface.UsesCases;
-using Swashbuckle.AspNetCore.Annotations;
 using Microsoft.AspNetCore.Authorization;
 using Asp.Versioning;
 
@@ -10,7 +9,7 @@ namespace Pacagroup.Ecommerce.Services.WebApi.Controllers.v2
     [Authorize] //a nivel de clase, todos los métodos necesitan un JWT válido.
     [Route("api/v{version:apiVersion}/[controller]")] //Decorador
     [ApiController]
-    [SwaggerTag("Operaciones de Autenticación")]
+    [Tags("Operaciones de Autenticación")]
     [ApiVersion("2.0")]
     public class AuthController : ControllerBase
     {
@@ -23,7 +22,7 @@ namespace Pacagroup.Ecommerce.Services.WebApi.Controllers.v2
 
         [AllowAnonymous] //permite usarlo sin token
         [HttpPost("SignUp")]
-        [SwaggerOperation(Summary = "Registra un nuevo usuario")]
+        [EndpointSummary("Registra un nuevo usuario")]
         public async Task<IActionResult> SignUpAsync([FromBody] SignUpDTO SignUpDTO)
         {
             var response = await _authApplication.SignUpAsync(SignUpDTO);
@@ -36,7 +35,7 @@ namespace Pacagroup.Ecommerce.Services.WebApi.Controllers.v2
 
         [AllowAnonymous]
         [HttpPost("SignIn")]
-        [SwaggerOperation(Summary = "Autentica un usuario y genera token")]
+        [EndpointSummary("Autentica un usuario y genera token")]
         public async Task<IActionResult> SignInAsync([FromBody] SignInDTO SignInDTO)
         {
             var response = await _authApplication.SignInAsync(SignInDTO);

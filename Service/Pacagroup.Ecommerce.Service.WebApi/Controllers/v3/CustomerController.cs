@@ -2,7 +2,6 @@ using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
-using Swashbuckle.AspNetCore.Annotations;
 using MediatR;
 using Pacagroup.Ecommerce.Application.UseCases.Customers.Commands.CreateCustomerCommand;
 using Pacagroup.Ecommerce.Transversal.Common;
@@ -19,7 +18,7 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v3
     [EnableRateLimiting("fixedWindow")]      
     [ApiController]
     [Route("api/v{version:apiVersion}/[controller]")]
-    [SwaggerTag("Operaciones relacionadas con clientes")]
+    [Tags("Operaciones relacionadas con clientes")]
     [ApiVersion("3.0")]
     public class CustomerController : ControllerBase
     {
@@ -32,11 +31,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v3
         }
 
         [HttpPost("Insert")]
-        [SwaggerOperation(
-            Summary = "Registra un cliente",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Cliente registrado", typeof(Response<bool>))]
+        [EndpointSummary("Registra un cliente")]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> Insert([FromBody] CreateCustomerCommand command)
         {
             if(command == null)
@@ -51,11 +47,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v3
         }
 
         [HttpPut("Update/{customerId}")]
-        [SwaggerOperation(
-            Summary = "Actualizar un cliente",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Cliente actualizado", typeof(Response<bool>))]
+        [EndpointSummary("Actualizar un cliente")]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> Update([FromRoute] string customerId, [FromBody] UpdateCustomerCommand command)
         {
 
@@ -81,11 +74,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v3
 
 
         [HttpDelete("Delete/{customerId}")]
-        [SwaggerOperation(
-            Summary = "Eliminar un cliente dado un ID",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Cliente eliminado", typeof(Response<bool>))]
+        [EndpointSummary("Eliminar un cliente dado un ID")]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> Delete([FromRoute] string customerId)
         {
             if(String.IsNullOrEmpty(customerId))
@@ -101,11 +91,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v3
 
 
         [HttpGet("Get/{customerId}")]
-        [SwaggerOperation(
-            Summary = "Obtiene un cliente",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Cliente encontrado", typeof(Response<bool>))]
+        [EndpointSummary("Obtiene un cliente")]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> Get([FromRoute] string customerId)
         {
             if(String.IsNullOrEmpty(customerId))
@@ -120,11 +107,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v3
         }
 
         [HttpGet("GetAll")]
-        [SwaggerOperation(
-            Summary = "Obtiene todos los clientes",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Clientes encontrados", typeof(Response<bool>))]
+        [EndpointSummary("Obtiene todos los clientes")]
+       [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAll()
         {
             var response = await _mediator.Send(new GetAllCustomerQuery());
@@ -137,11 +121,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v3
 
 
         [HttpGet("GetAllWithPagination")]
-        [SwaggerOperation(
-            Summary = "Obtiene todos los clientes de forma paginada",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Clientes encontrados", typeof(ResponsePagination<IEnumerable<CustomerDTO>>))]
+        [EndpointSummary("Obtiene todos los clientes de forma paginada")]
+        [ProducesResponseType(typeof(ResponsePagination<IEnumerable<CustomerDTO>>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAllWithPagination([FromQuery] int pageNumber, int pageSize)
         {
             var response = await _mediator.Send(new GetAllWithPaginationCustomerQuery() { PageNumber = pageNumber, PageSize = pageSize } );

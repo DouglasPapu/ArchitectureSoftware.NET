@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.RateLimiting;
 using Pacagroup.Ecommerce.Application.DTO;
 using Pacagroup.Ecommerce.Application.Interface.UsesCases;
 using Pacagroup.Ecommerce.Transversal.Common;
-using Swashbuckle.AspNetCore.Annotations;
+
 
 namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
 {
@@ -14,7 +14,7 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
     [EnableRateLimiting("fixedWindow")]          
     [ApiController]
     [Route("api/v{version:apiVersion}/[controller]")] //Decorador
-    [SwaggerTag("Operaciones relacionadas con clientes")]
+    [Tags("Operaciones relacionadas con clientes")]
     [ApiVersion("2.0")]
     public class DiscountController : ControllerBase
     {       
@@ -27,11 +27,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
 
 
         [HttpPost("Create")]
-        [SwaggerOperation(
-            Summary = "Registra un descuento",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Descuento registrado", typeof(Response<bool>))]
+        [EndpointSummary("Registra un descuento")]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> Create([FromBody] DiscountDTO discountDTO)
         {
             if(discountDTO == null)
@@ -46,11 +43,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
         }
 
         [HttpPut("Update/{id}")]
-        [SwaggerOperation(
-            Summary = "Actualizar un descuento",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Descuento actualizado", typeof(Response<bool>))]
+        [EndpointSummary("Actualizar un descuento")]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> Update(int id, [FromBody] DiscountDTO discountDTO)
         {
             
@@ -75,11 +69,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
 
 
         [HttpDelete("Delete/{id}")]
-        [SwaggerOperation(
-            Summary = "Eliminar un descuento dado un ID",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Descuento eliminado", typeof(Response<bool>))]
+        [EndpointSummary("Eliminar un descuento dado un ID")]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> Delete(int id)
         {
             var response = await _discountApplication.Delete(id);
@@ -92,11 +83,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
 
 
         [HttpGet("Get/{id}")]
-        [SwaggerOperation(
-            Summary = "Obtiene un descuento",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Descuento encontrado", typeof(Response<bool>))]
+        [EndpointSummary("Obtiene un descuento")]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         [RequestTimeout("CustomPolicy")]
         public async Task<IActionResult> Get(int id)
         {
@@ -109,11 +97,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
         }
 
         [HttpGet("GetAll")]
-        [SwaggerOperation(
-            Summary = "Obtiene todos los descuentos",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Descuentos encontrados", typeof(Response<bool>))]
+        [EndpointSummary("Obtiene todos los descuentos")]
+        [ProducesResponseType(typeof(Response<bool>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAll()
         {
             var response = await _discountApplication.GetAll(HttpContext.RequestAborted); //notificamos cuando se cancela la petición
@@ -127,11 +112,8 @@ namespace Pacagroup.Ecommerce.Service.WebApi.Controllers.v2
 
 
         [HttpGet("GetAllWithPagination")]
-        [SwaggerOperation(
-            Summary = "Obtiene todos los descuentos de forma paginada",
-            Description = "Retorna un objeto generico con el resultado de la operación"
-        )]
-        [SwaggerResponse(200, "Descuentos encontrados", typeof(ResponsePagination<IEnumerable<DiscountDTO>>))]
+        [EndpointSummary("Obtiene todos los descuentos de forma paginada")]
+        [ProducesResponseType(typeof(ResponsePagination<IEnumerable<DiscountDTO>>), StatusCodes.Status200OK)]
         public async Task<IActionResult> GetAllWithPagination([FromQuery] int pageNumber, int pageSize)
         {
             var response = await _discountApplication.GetAllWithPagination(pageNumber, pageSize);
