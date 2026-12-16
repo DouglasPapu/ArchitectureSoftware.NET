@@ -42,7 +42,7 @@ namespace Pacagroup.Ecommerce.Persistence.Repositories
 
         public async Task<bool> DeleteAsync(string id)
         {
-            var entity = await _applicationDbContext.Set<Discount>().AsNoTracking().SingleOrDefaultAsync(x => x.Id.Equals(id));
+            var entity = await _applicationDbContext.Set<Discount>().AsNoTracking().SingleOrDefaultAsync(x => x.Id == int.Parse(id));
             if(entity is null) return false;
 
             _applicationDbContext.Remove(entity);
@@ -83,6 +83,7 @@ namespace Pacagroup.Ecommerce.Persistence.Repositories
         {
             throw new NotImplementedException();
         }
+
         #endregion  Métodos Asícronos
     }
 }
