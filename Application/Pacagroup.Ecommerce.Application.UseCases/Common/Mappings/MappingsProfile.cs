@@ -24,9 +24,11 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Common.Mappings
             CreateMap<Category, CategoryDTO>().ReverseMap();
             CreateMap<Discount, DiscountDTO>().ReverseMap();
             CreateMap<Discount, DiscountCreatedEvent>().ReverseMap();
+            CreateMap<Discount, DiscountUpdatedEvent>().ReverseMap();
 
             CreateMap<Customer, CreateCustomerCommand>().ReverseMap();
             CreateMap<Customer, UpdateCustomerCommand>().ReverseMap(); 
+
 
             
             //CreateMap<Customer, CustomerDto>().ReverseMap()

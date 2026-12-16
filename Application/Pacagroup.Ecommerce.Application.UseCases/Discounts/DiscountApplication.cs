@@ -19,13 +19,16 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
 
         private readonly IEventBus _eventBus;
 
-        private INotification _notification;
+        private readonly INotification _notification;
 
-        public DiscountApplication(IUnitOfWork unitOfWork, IMapper mapper, IEventBus eventBus)
+        private readonly IServiceBusService _serviceBusService;
+
+        public DiscountApplication(IUnitOfWork unitOfWork, IMapper mapper, IEventBus eventBus, IServiceBusService serviceBusService)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
             _eventBus = eventBus;
+            _serviceBusService = serviceBusService;
             //_notification = notification;
         }
 
@@ -43,9 +46,13 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
                 response.IsSuccess = true;
                 response.Message = "Registro Exitoso!!!";
 
-                // * publish event *
                 var discountCreatedEvent = _mapper.Map<DiscountCreatedEvent>(discount);
+
+                // * publish event using RABBITMQ*
                 _eventBus.Publish(discountCreatedEvent);
+
+                /* publicamos el evento en Azure Service Bus*/
+                await _serviceBusService.SendMessageAsync("discount-created-event", discountCreatedEvent);
 
                 //send email
                // await _notification.SendMailAsync(response.Message, JsonSerializer.Serialize(discount), cancellationToken);
@@ -66,6 +73,14 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
             {
                 response.IsSuccess = true;
                 response.Message = "Eliminación Exitosa!!!";
+
+                var discountDeletedEvent = new DiscountDeletedEvent { Id = id };
+
+                // * publish event using RABBITMQ*
+                _eventBus.Publish(discountDeletedEvent);
+
+                /* publicamos el evento en Azure Service Bus*/
+                await _serviceBusService.SendMessageAsync("discount-deleted-event", discountDeletedEvent);
             }
 
             return response;
@@ -141,6 +156,14 @@ namespace Pacagroup.Ecommerce.Application.UseCases.Discounts
             {
                 response.IsSuccess = true;
                 response.Message = "Actualización Exitoso!!!";
+
+                 var discountUpdatedEvent = _mapper.Map<DiscountCreatedEvent>(discount);
+
+                // * publish event using RABBITMQ*
+                _eventBus.Publish(discountUpdatedEvent);
+
+                /* publicamos el evento en Azure Service Bus*/
+                await _serviceBusService.SendMessageAsync("discount-updated-event", discountUpdatedEvent);
             }
 
             return response;

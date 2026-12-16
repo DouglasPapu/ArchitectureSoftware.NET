@@ -8,6 +8,7 @@ using SendGrid.Extensions.DependencyInjection;
 using Pacagroup.Ecommerce.Infrastructure.Notification.Options;
 using SendGrid;
 using Pacagroup.Ecommerce.Infrastructure.Notification;
+using Pacagroup.Ecommerce.Infrastructure.Services;
 
 namespace Pacagroup.Ecommerce.Infrastructure
 {
@@ -63,6 +64,9 @@ namespace Pacagroup.Ecommerce.Infrastructure
             {
                 sendGridOptions.ApiKey = serviceProvider.GetRequiredService<IOptions<SendgridOptions>>().Value.Apikey;
             });
+
+
+            services.AddScoped<IServiceBusService, ServiceBusService>();
 
             return services;
         }
